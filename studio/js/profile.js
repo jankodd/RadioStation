@@ -71,7 +71,7 @@ export function mountProfile(root, ctx) {
     const rights = scopes.includes('*') ? 'alle Rechte' : scopes.every((x) => x.endsWith(':read')) ? 'nur lesen' : `${scopes.length} Rechte`;
     root.replaceChildren(
       h('div', { class: 'admin-hero' },
-        h('div', {}, h('span', { class: 'ov-kicker' }, 'DIESES GERÄT'), h('h1', {}, self?.name === 'desktop' ? 'AnMaCha Cast auf diesem PC' : self?.name ?? 'Gerät / API-Schlüssel'),
+        h('div', {}, h('span', { class: 'ov-kicker' }, 'DIESES GERÄT'), h('h1', {}, self?.name === 'desktop' ? 'RadioStation auf diesem PC' : self?.name ?? 'Gerät / API-Schlüssel'),
           h('p', {}, `${(me?.roles ?? []).join(', ') || 'ohne Rolle'} · ${rights} · ${(me?.stationIds ?? []).map(stationName).join(', ')}`))),
       h('div', { class: 'profile-grid' },
         card('Anmeldung',

@@ -672,7 +672,7 @@ export class ProgrammchefShow {
       const pls = await this.pc.playlists(sid);
       let pl = pls.find((x) => x.id === c.playlistId);
       if (!pl) {
-        const r = await this.pc.ra<{ id?: number }>(sid, 'POST', '/playlists', { title: SHOW_TITLE, description: 'wird von AnMaCha Cast vor jeder Sendung neu befüllt', color: '#7c4dff', shuffled: false });
+        const r = await this.pc.ra<{ id?: number }>(sid, 'POST', '/playlists', { title: SHOW_TITLE, description: 'wird von RadioStation vor jeder Sendung neu befüllt', color: '#7c4dff', shuffled: false });
         const id = Number(r?.id ?? 0) || ((await this.pc.playlists(sid)).find((x) => x.title === SHOW_TITLE)?.id ?? 0);
         if (!id) throw new Error(`Die Playlist „${SHOW_TITLE}“ konnte nicht angelegt werden`);
         pl = { id, title: SHOW_TITLE, shuffled: false };

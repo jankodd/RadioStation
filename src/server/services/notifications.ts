@@ -125,10 +125,10 @@ export class NotificationService {
   async testIntegrations(stationId: string): Promise<unknown> {
     const cfg = this.app.rt(stationId).data.integrations;
     if (!cfg) return { webhooks: [], telegram: null, email: null };
-    const payload = { event: 'schedule_fired' as const, station: stationId, at: new Date().toISOString(), data: { test: true, label: 'AnMaCha Cast Testmeldung' } };
+    const payload = { event: 'schedule_fired' as const, station: stationId, at: new Date().toISOString(), data: { test: true, label: 'RadioStation Testmeldung' } };
     const webhooks = await Promise.all(cfg.webhooks.map(async (w) => ({ id: w.id, ok: await this.app.notifier.deliverWebhook(w, payload) })));
-    const telegram = cfg.telegram ? await this.app.notifier.deliverTelegram(cfg.telegram.chatId, cfg.telegram.botTokenRef, `✅ AnMaCha Cast ${stationId}: Testmeldung`) : null;
-    const email = cfg.email ? await this.app.notifier.deliverEmail(cfg.email, `✅ AnMaCha Cast ${stationId}: Testmeldung`) : null;
+    const telegram = cfg.telegram ? await this.app.notifier.deliverTelegram(cfg.telegram.chatId, cfg.telegram.botTokenRef, `✅ RadioStation ${stationId}: Testmeldung`) : null;
+    const email = cfg.email ? await this.app.notifier.deliverEmail(cfg.email, `✅ RadioStation ${stationId}: Testmeldung`) : null;
     return { webhooks, telegram, email };
   }
 }

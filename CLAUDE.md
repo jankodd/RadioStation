@@ -15,7 +15,7 @@ Nicht automatisch das gesamte Repository erneut analysieren.
 ## Projekt
 **AnMaCha Cast** ist eine eigenständige Radio-Automation und Live-Broadcast-Plattform für Windows, Android, Linux/Server, Docker und Browser. Sie umfasst Automation/Playout, Live Studio, Decks/Cardwall, Mediathek, Playlists, Sendeplanung, Streaming, Recorder, Podcast, externe Provider, MusicHub, mehrere Sender, Benutzer/Rollen und eine REST-API.
 
-Der Produktname lautet exakt **AnMaCha Cast**. Alte AirDeck-Bezeichnungen sind nur dort zulässig, wo sie aus Kompatibilitäts-/Migrationsgründen technisch erforderlich sind. Keine neuen öffentlichen AirDeck-Bezeichnungen einführen.
+Dieser Fork heißt **RadioStation**. Er basiert auf **AnMaCha Cast**; der Hinweis „Basiert auf AnMaCha Cast – ursprünglich entwickelt von Ricardo Ramon Reimer Wiebe / RicoReWi“ muss laut Lizenz sichtbar bleiben, ebenso LICENSE und BRANDING.md. Technische Kennungen (`/health`-Name, Umgebungsvariablen, Datenordner, Dateinamen, Paketname) bleiben unverändert. Alte AirDeck-Bezeichnungen sind nur dort zulässig, wo sie aus Kompatibilitäts-/Migrationsgründen technisch erforderlich sind. Keine neuen öffentlichen AirDeck-Bezeichnungen einführen.
 
 ## Wahrheitsquellen
 Nicht mehrere parallele Dokumentationssysteme erzeugen:

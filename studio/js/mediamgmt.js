@@ -322,7 +322,7 @@ export function mountMediaManagement(root, ctx) {
   }
   const tabBar = h('div', { class: 'row' });
   function renderTabs() {
-    tabBar.replaceChildren(tabBtn('library', 'AnMaCha Cast-Bibliothek'), tabBtn('musikhub', 'MusikHub'), tabBtn('nextcloud', 'Nextcloud'));
+    tabBar.replaceChildren(tabBtn('library', 'RadioStation-Bibliothek'), tabBtn('musikhub', 'MusikHub'), tabBtn('nextcloud', 'Nextcloud'));
   }
 
   async function selectSource(id) {

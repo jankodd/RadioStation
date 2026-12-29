@@ -171,10 +171,10 @@ export function mountLautfm(root, ctx) {
     root.replaceChildren(head, content);
     if (connected) renderTab();
     else content.replaceChildren(card('Mit laut.fm verbinden',
-      h('p', {}, 'AnMaCha Cast verwaltet deine laut.fm-Station direkt über die offizielle Radioadmin-API.'),
+      h('p', {}, 'RadioStation verwaltet deine laut.fm-Station direkt über die offizielle Radioadmin-API.'),
       h('ol', {},
         h('li', {}, h('b', {}, 'Mit laut.fm anmelden: '), 'Du meldest dich bei laut.fm an und kommst automatisch hierher zurück.'),
-        h('li', {}, h('b', {}, 'Oder Token einfügen: '), 'ein vorhandenes Token (z. B. von radioadmin.laut.fm/tokens) einfügen. Welcher Origin dazu gehört, findet AnMaCha Cast selbst heraus.')),
+        h('li', {}, h('b', {}, 'Oder Token einfügen: '), 'ein vorhandenes Token (z. B. von radioadmin.laut.fm/tokens) einfügen. Welcher Origin dazu gehört, findet RadioStation selbst heraus.')),
       h('p', { class: 'muted' }, 'Das Token wird verschlüsselt auf diesem Gerät gespeichert und nie an den Browser zurückgegeben.'),
       h('div', { class: 'row' },
         h('button', { class: 'btn primary', onclick: login }, 'Mit laut.fm anmelden'),
@@ -848,9 +848,9 @@ export function mountLautfm(root, ctx) {
     return [card('Live-Zugang (Encoder)',
       kv('Server', l.server), kv('Port', l.port), kv('Mountpoint', l.mountpoint), kv('Benutzer', l.user), kv('Format', `${l.format ?? ''} ${l.bitrate ?? ''} kbit/s ${l.samplerate ?? ''} Hz`),
       kv('Passwort', l.password ? '•••••••• (wird nicht angezeigt)' : '–'), kv('Status', l.active ? 'live verbunden' : 'nicht live'),
-      h('p', { class: 'muted' }, 'AnMaCha Cast kann diesen Zugang als Ausgang übernehmen: Das Sendesignal (Automation, Live, Mikrofon) geht dann direkt zu laut.fm. Mit Priorität (?prio=) verdrängt AnMaCha Cast eine niedrigere Quelle bzw. lässt sich von einer höheren verdrängen.'),
+      h('p', { class: 'muted' }, 'RadioStation kann diesen Zugang als Ausgang übernehmen: Das Sendesignal (Automation, Live, Mikrofon) geht dann direkt zu laut.fm. Mit Priorität (?prio=) verdrängt RadioStation eine niedrigere Quelle bzw. lässt sich von einer höheren verdrängen.'),
       h('button', { class: 'btn primary', onclick: async () => {
-        const v = await formDialog('Als AnMaCha Cast-Ausgang übernehmen', [{ name: 'priority', label: 'Priorität ?prio= (leer = ohne)', type: 'number', value: '' }], 'Übernehmen');
+        const v = await formDialog('Als RadioStation-Ausgang übernehmen', [{ name: 'priority', label: 'Priorität ?prio= (leer = ohne)', type: 'number', value: '' }], 'Übernehmen');
         if (v) await run(async () => { await ctx.api.post(ctx.url('/lautfm/live-output'), { priority: v.priority }); status('laut.fm-Encoder angelegt – im Live-Studio unter „Stream & Encoder“ auf „Verbinden“ klicken'); });
       } }, 'Als Ausgang übernehmen'))];
   }

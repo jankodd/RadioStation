@@ -1,6 +1,6 @@
 {
-  "name": "AnMaCha Cast Studio",
-  "short_name": "AnMaCha Cast",
+  "name": "RadioStation",
+  "short_name": "RadioStation",
   "start_url": "./",
   "display": "standalone",
   "orientation": "any",

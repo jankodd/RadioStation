@@ -52,7 +52,7 @@ test('Stufen: Handy-localhost, nicht erreichbar, kein AnMaCha Cast, Version, Anm
     // Server mit passendem Namen, aber zu alter Version
     health = { name: 'AnMaCha Cast', version: '0.3.0' };
     r = await testConnection(fakeBase, { code: '1' }, { native: false });
-    assert.equal(r.steps.at(-1).detail, 'AnMaCha Cast Server benötigt ein Update');
+    assert.equal(r.steps.at(-1).detail, 'RadioStation Server benötigt ein Update');
   } finally {
     fake.close();
   }

@@ -109,12 +109,12 @@ $exe = '${q(exe)}'
 $anmachacastPid = ${process.pid}
 $icon = New-Object System.Windows.Forms.NotifyIcon
 $icon.Icon = [System.Drawing.Icon]::ExtractAssociatedIcon($exe)
-$icon.Text = 'AnMaCha Cast läuft (Port ${port})'
+$icon.Text = 'RadioStation läuft (Port ${port})'
 $menu = New-Object System.Windows.Forms.ContextMenuStrip
 $open = $menu.Items.Add('Studio öffnen'); $open.add_Click({ Start-Process $exe })
 $log = $menu.Items.Add('Protokoll anzeigen'); $log.add_Click({ Start-Process notepad.exe '${q(logFile)}' })
 [void]$menu.Items.Add('-')
-$quit = $menu.Items.Add('AnMaCha Cast beenden'); $quit.add_Click({ $icon.Text = 'AnMaCha Cast wird beendet …'; Start-Process $exe -ArgumentList '--stop' })
+$quit = $menu.Items.Add('RadioStation beenden'); $quit.add_Click({ $icon.Text = 'RadioStation wird beendet …'; Start-Process $exe -ArgumentList '--stop' })
 $icon.ContextMenuStrip = $menu
 $icon.add_DoubleClick({ Start-Process $exe })
 $icon.Visible = $true
@@ -162,7 +162,7 @@ async function main(): Promise<void> {
   // AnMaChaCast.exe --stop: laufende Instanz sauber beenden (Tray, Startmenü „AnMaCha Cast beenden“)
   if (argv.includes('--stop')) {
     const r = await fetch(`http://${localHost}:${port}/api/v1/system/shutdown`, { method: 'POST', headers: { Authorization: `Bearer ${runningToken()}` }, signal: AbortSignal.timeout(5000) }).catch(() => null);
-    console.log(r?.ok ? 'AnMaCha Cast wird beendet.' : 'Keine laufende AnMaCha-Cast-Instanz gefunden.');
+    console.log(r?.ok ? 'RadioStation wird beendet.' : 'Keine laufende AnMaCha-Cast-Instanz gefunden.');
     process.exit(r?.ok ? 0 : 1);
   }
 
@@ -207,7 +207,7 @@ async function main(): Promise<void> {
   const app = new AnMaChaCastApp(dataDir, { appRoot: root, secrets, sync, build: globalThis.__ANMACHACAST_BUILD ?? 'dev', packaged, headless: !desktop, config, docs });
   app.listenHost = host;
   app.listenPort = port;
-  console.log(`AnMaCha Cast ${app.version} · Betriebsart: ${config.mode} · Konfiguration: ${config.configFile}`);
+  console.log(`RadioStation ${app.version} (basiert auf AnMaCha Cast) · Betriebsart: ${config.mode} · Konfiguration: ${config.configFile}`);
   console.log(`Datenbank: ${config.database.provider} (${safeUrl(config.database)})`);
   console.log(app.ffmpeg ? `ffmpeg: ${app.ffmpeg.version} (${app.ffmpeg.source})` : 'ffmpeg nicht gefunden – neuer Versuch im Hintergrund, bis dahin kein Server-Playout');
 
@@ -300,7 +300,7 @@ async function main(): Promise<void> {
 
   server.listen(port, host, () => {
     app.start();
-    console.log(`AnMaCha Cast läuft auf http://${host}:${port}  (Daten: ${dataDir})`);
+    console.log(`RadioStation läuft auf http://${host}:${port}  (Daten: ${dataDir})`);
     // nach einem Neustart aus dem Programm heraus ist das Studio-Fenster schon offen
     if (desktop && !shell && !process.env.ANMACHA_CAST_RESTARTED) openStudio(`http://${localHost}:${port}/#token=${app.svc.auth.desktopToken()}`);
     // Tray-Symbol hat das Windows-Programm; das PowerShell-Symbol nur ohne AnMaChaCast.exe (ältere portable Fassung)
@@ -309,7 +309,7 @@ async function main(): Promise<void> {
 
   let exitCode = 0;
   const stop = () => {
-    console.log('AnMaCha Cast wird beendet …');
+    console.log('RadioStation wird beendet …');
     discovery?.close();
     app.shutdown();
     server.close();

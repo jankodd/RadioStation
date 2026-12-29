@@ -1,26 +1,27 @@
-<p align="center"><img src="https://raw.githubusercontent.com/ricorewioriginal-collab/anmacha_cast/main/assets/icons/anmachacast-gesamt.png" width="170" alt="AnMaCha Cast Logo"></p>
+<p align="center"><img src="studio/icons/icon-192.png" width="120" alt="RadioStation"></p>
 
-<h1 align="center">AnMaCha Cast</h1>
-<h3 align="center">Dein Radio. Dein Studio. AnMaCha Cast.</h3>
-<p align="center">Automation · Live Studio · Decks · Voice Studio · Podcast · Streaming · MusicHub · Apps · offene API</p>
-<p align="center">Automatisieren, live senden und mehrere Stationen verwalten – mit einer Oberfläche für den echten Radiobetrieb.</p>
+<h1 align="center">RadioStation</h1>
+<p align="center">Moderiertes Webradio für laut.fm: Musik aus dem laut.fm-Bestand, eigene Songs und KI-Moderation.</p>
 
-<p align="center">
-<a href="https://github.com/ricorewioriginal-collab/anmacha_cast/actions/workflows/build.yml?query=branch%3Amain"><img src="assets/readme/status/build.svg" height="46" alt="Build"></a>
-<a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest"><img src="assets/readme/status/version.svg" height="46" alt="Aktuelle AnMaCha-Cast-Version"></a>
-<img src="assets/readme/status/release.svg" height="46" alt="Version 0.6 „Andromeda“">
-<a href="LICENSE"><img src="assets/readme/status/license.svg" height="46" alt="Source Available"></a>
-</p>
+> **Inoffizieller, geänderter Fork.** Basiert auf AnMaCha Cast – ursprünglich entwickelt von Ricardo Ramon Reimer Wiebe / RicoReWi.
+> Based on AnMaCha Cast – originally created by Ricardo Ramon Reimer Wiebe / RicoReWi.
+> Das Original liegt unter [ricorewioriginal-collab/anmacha_cast](https://github.com/ricorewioriginal-collab/anmacha_cast). Es gelten [LICENSE](LICENSE) und [BRANDING.md](BRANDING.md).
 
-<p align="center">
-<a href="https://anmachacast-demo.ricorewi-radio.de/demo-login.html"><img src="assets/readme/actions/live-demo.svg" width="300" alt="Live Demo"></a>
-<a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest"><img src="assets/readme/actions/downloads.svg" width="300" alt="Downloads"></a>
-</p>
-<p align="center"><a href="https://ricorewioriginal-collab.github.io/anmacha_cast/"><strong>🌐 AnMaCha-Cast-Projektseite</strong></a> · <a href="CHANGELOG.md"><strong>📝 Was ist neu?</strong></a> · <a href="https://ricorewioriginal-collab.github.io/anmacha_cast/app/"><strong>📱 Mobil-App (iPhone/Android im Browser)</strong></a></p>
+## Zusätzlich in diesem Fork
 
-<p align="center"><a href="#-anmacha-cast">Über AnMaCha Cast</a> · <a href="#-oberfläche--screenshots">Screenshots</a> · <a href="#-live-demo">Demo</a> · <a href="#️-anmacha-cast-herunterladen">Downloads</a> · <a href="#-versionshistorie--änderungen">Versionen</a> · <a href="#-projektstand">Projektstand</a> · <a href="#-entwickeln--mitwirken">Entwickeln</a> · <a href="#-dokumentation">Dokumentation</a> · <a href="#️-lizenz--kommerzielle-nutzung">Lizenz</a></p>
+- **Moderierte Sendung:** fester Ablauf in eigener laut.fm-Playlist, jede Ansage passt zum nächsten Titel
+- **Eigene Songs** als jeder n-te Titel, direkt aus den eigenen laut.fm-Uploads
+- **Mehrere Moderatoren** mit eigener Art und Stimme, auch im Gespräch zu zweit
+- **Aktuelle Themen** aus eigenen Notizen und Nachrichtenfeeds mit Quellenangabe
+- **Freigabe:** Ansagen vorher anhören, ändern oder weglassen
+
+Einrichtung: Studio → „KI-Programmchef“ → „Moderierte Sendung“. Einzelheiten in [docs/AI.md](docs/AI.md). Noch nicht gegen das echte laut.fm geprüft.
+
+Start mit Docker: `docker compose up -d`, danach `http://<server>:8750` öffnen.
 
 ---
+
+Ab hier folgt die Beschreibung des Originalprojekts. Downloads, Demo und Releases dort sind die offiziellen von AnMaCha Cast und enthalten die Erweiterungen dieses Forks nicht.
 
 ## 🎛️ AnMaCha Cast
 

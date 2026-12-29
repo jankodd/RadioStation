@@ -210,7 +210,7 @@ export class AnMaChaCastApp {
 
     for (const st of state?.stations ?? []) this.mountStation(st, state?.data[st.id]);
     for (const o of state?.outputs ?? []) this.mountOutput(o);
-    if (this.stations.size === 0) this.svc.stations.createStation({ id: 'main', name: 'AnMaCha Cast Radio' }, true);
+    if (this.stations.size === 0) this.svc.stations.createStation({ id: 'main', name: 'RadioStation' }, true);
   }
 
   start(): void {

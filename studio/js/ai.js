@@ -203,7 +203,7 @@ export function mountAi(root, ctx) {
     };
     return [
       card('Anbieter & API-Keys',
-        h('p', { class: 'muted' }, 'Eigene Keys werden verschlüsselt auf diesem AnMaCha Cast gespeichert und nie angezeigt. Lokale KI auf dem eigenen PC oder Server (Ollama, LM Studio, llama.cpp, vLLM, Kokoro, Piper …) funktioniert ohne Key und offline – „Lokale KI suchen“ findet laufende Server selbst. Cloud-Anbieter gibt es als Vorlage; alles andere legst du als „Eigener Anbieter“ an (OpenAI-kompatible Adresse, eigener Key-Header, Zusatz-Header, Query). Nach mehreren Fehlern in Folge wird ein Anbieter automatisch für eine Weile übersprungen (Quarantäne) - der Fallback-Anbieter springt dann sofort ein, statt bei jeder Sendung erneut auf einen Timeout zu warten.'),
+        h('p', { class: 'muted' }, 'Eigene Keys werden verschlüsselt auf diesem RadioStation gespeichert und nie angezeigt. Lokale KI auf dem eigenen PC oder Server (Ollama, LM Studio, llama.cpp, vLLM, Kokoro, Piper …) funktioniert ohne Key und offline – „Lokale KI suchen“ findet laufende Server selbst. Cloud-Anbieter gibt es als Vorlage; alles andere legst du als „Eigener Anbieter“ an (OpenAI-kompatible Adresse, eigener Key-Header, Zusatz-Header, Query). Nach mehreren Fehlern in Folge wird ein Anbieter automatisch für eine Weile übersprungen (Quarantäne) - der Fallback-Anbieter springt dann sofort ein, statt bei jeder Sendung erneut auf einen Timeout zu warten.'),
         list.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'list' },
           h('thead', {}, h('tr', {}, h('th', {}, 'Name'), h('th', {}, 'Art'), h('th', {}, 'Typ'), h('th', {}, 'Key'), h('th', {}, 'Status'), h('th', {}, ''))),
           h('tbody', {}, ...list.map((/** @type {any} */ p) => h('tr', {},

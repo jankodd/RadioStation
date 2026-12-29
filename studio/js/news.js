@@ -59,7 +59,7 @@ export function mountNews(root, ctx) {
 
   function credsLine() {
     if (!S) return h('span', { class: 'nw-bad' }, 'Nicht erreichbar');
-    if (!S.creds?.ok) return h('span', {}, h('span', { class: 'nw-bad' }, 'Kein laut.fm-Zugang. '), h('span', { class: 'muted' }, 'Lege unter „Verbreitung“ den laut.fm-Live-Stream (Sendername + Live-Passwort) als Ausgang an – daraus holt sich AnMaCha Cast die Beiträge.'));
+    if (!S.creds?.ok) return h('span', {}, h('span', { class: 'nw-bad' }, 'Kein laut.fm-Zugang. '), h('span', { class: 'muted' }, 'Lege unter „Verbreitung“ den laut.fm-Live-Stream (Sendername + Live-Passwort) als Ausgang an – daraus holt sich RadioStation die Beiträge.'));
     return h('span', {}, h('span', { class: 'nw-ok' }, '● Zugang vorhanden'), ' – Sender ', h('b', {}, S.creds.station), h('span', { class: 'muted' }, ` (Ausgang „${S.creds.outputName}“)`));
   }
 

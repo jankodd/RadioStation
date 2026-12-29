@@ -20,7 +20,7 @@
     const list = await fetch('status.json').then((r) => r.json()).catch(() => ({ stations: [] }));
     const sel = /** @type {HTMLSelectElement} */ ($('sel'));
     sel.replaceChildren(...list.stations.flatMap((s) => [
-      h('option', { value: s.id }, `${s.name} (AnMaCha Cast)`),
+      h('option', { value: s.id }, `${s.name} (RadioStation)`),
       ...(s.lautfm ? [h('option', { value: `lautfm/${s.lautfm}` }, `${s.name} – laut.fm/${s.lautfm}`)] : []),
     ]));
     if (current && ![...sel.options].some((o) => o.value === current)) sel.append(h('option', { value: current }, current.replace('lautfm/', 'laut.fm/')));

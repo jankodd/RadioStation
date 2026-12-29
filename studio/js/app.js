@@ -139,7 +139,7 @@ async function tryAutoPair() {
     return true;
   }
   saveToken(r.token ?? null);
-  if (r.base) saveProfile({ base: r.base, name: r.serverName ?? 'AnMaCha Cast', token: r.token ?? '', lastConnected: new Date().toISOString() });
+  if (r.base) saveProfile({ base: r.base, name: r.serverName ?? 'RadioStation', token: r.token ?? '', lastConnected: new Date().toISOString() });
   location.reload();
   return true;
 }
@@ -154,7 +154,7 @@ async function scanCodeFromCamera() {
   if (!raw) return null;
   const parsed = parsePairingPayload(raw);
   if (!parsed) {
-    status('QR-Code enthält keinen AnMaCha Cast-Kopplungscode', true);
+    status('QR-Code enthält keinen RadioStation-Kopplungscode', true);
     return null;
   }
   if (parsed.server) {
@@ -203,8 +203,8 @@ async function boot() {
     const st = await api.get('/setup').catch(() => null);
     if (st?.installerWelcome) {
       const c = st.current;
-      const choice = await formDialog('AnMaCha Cast ist eingerichtet', [
-        { name: 'summary', label: 'Ersteinrichtung', type: 'info', value: `Sender: ${c.station?.name ?? 'AnMaCha Cast Radio'}\nBetriebsart: ${c.mode}\nLokales Monitoring: ${c.automation?.localMonitoring ? 'Zusatz-Streams HLS vorbereitet' : 'nicht eingerichtet'}\nAudio-Engine: ${c.ffmpeg ? 'bereit' : 'noch nicht verfügbar'}\nExterne Streamziele: ${c.outputs ? `${c.outputs} eingerichtet` : 'noch nicht verbunden'}` },
+      const choice = await formDialog('RadioStation ist eingerichtet', [
+        { name: 'summary', label: 'Ersteinrichtung', type: 'info', value: `Sender: ${c.station?.name ?? 'RadioStation Radio'}\nBetriebsart: ${c.mode}\nLokales Monitoring: ${c.automation?.localMonitoring ? 'Zusatz-Streams HLS vorbereitet' : 'nicht eingerichtet'}\nAudio-Engine: ${c.ffmpeg ? 'bereit' : 'noch nicht verfügbar'}\nExterne Streamziele: ${c.outputs ? `${c.outputs} eingerichtet` : 'noch nicht verbunden'}` },
         { name: 'next', label: 'Weiter', value: 'studio', options: [['studio', 'Studio öffnen'], ['setup', 'Weitere Einstellungen öffnen']] },
       ], 'Weiter');
       if (choice) {
@@ -230,7 +230,7 @@ async function askToken(msg, prev, forceServer) {
   // Instanzen gespeichert sind oder ausdrücklich ein Server hinzugefügt werden soll, zeigen wir das Feld
   // auch dort, damit sich mehrere selbst gehostete AnMaCha Cast-Server aus einem Browser heraus erreichen lassen.
   const needServer = native || !!serverBase() || profiles.length > 0 || !!forceServer;
-  const v = await formDialog('Mit AnMaCha Cast verbinden', [
+  const v = await formDialog('Mit RadioStation verbinden', [
     ...(msg ? [{ name: 'msg', label: 'Hinweis', type: 'info', value: msg }] : []),
     ...(needServer ? [{ name: 'server', label: 'Server-Adresse', value: prev?.server ?? (serverBase() || profiles[0]?.base || ''), suggest: profiles.map((p) => p.base), hint: 'z. B. 192.168.1.20 (Port 8750 wird ergänzt) oder https://radio.example.org' }] : []),
     {
@@ -260,7 +260,7 @@ async function askToken(msg, prev, forceServer) {
   }
   if (needServer || link) saveServer(r.base);
   saveToken(r.token ?? null);
-  if (r.base) saveProfile({ base: r.base, name: r.serverName ?? 'AnMaCha Cast', token: r.token ?? '', lastConnected: new Date().toISOString() });
+  if (r.base) saveProfile({ base: r.base, name: r.serverName ?? 'RadioStation', token: r.token ?? '', lastConnected: new Date().toISOString() });
   location.reload();
 }
 
@@ -269,9 +269,9 @@ async function chooseAppMode() {
   const mode = lsGet('mobileMode');
   if (mode === 'handy') return location.replace('handy.html');
   if (mode === 'server') return askToken();
-  const v = await formDialog('AnMaCha Cast starten', [
-    { name: 'info', label: 'Wie möchtest du senden?', type: 'info', value: 'Handy-Sender: Mikrofon und Musik vom Handy gehen direkt an laut.fm oder Icecast – ohne PC. Mit AnMaCha Cast verbinden: das Studio eines AnMaCha Cast-PCs oder -Servers fernsteuern.' },
-    { name: 'mode', label: 'Betrieb', value: 'handy', options: [['handy', 'Handy-Sender (ohne Server)'], ['server', 'Mit AnMaCha Cast-PC/-Server verbinden']] },
+  const v = await formDialog('RadioStation starten', [
+    { name: 'info', label: 'Wie möchtest du senden?', type: 'info', value: 'Handy-Sender: Mikrofon und Musik vom Handy gehen direkt an laut.fm oder Icecast – ohne PC. Mit RadioStation verbinden: das Studio eines RadioStation-PCs oder -Servers fernsteuern.' },
+    { name: 'mode', label: 'Betrieb', value: 'handy', options: [['handy', 'Handy-Sender (ohne Server)'], ['server', 'Mit RadioStation-PC/-Server verbinden']] },
   ], 'Weiter');
   if (!v) return;
   lsSet('mobileMode', v.mode);
@@ -319,13 +319,13 @@ async function discoverServers() {
   const r = await run(() => api.get('/discover'));
   if (!r) return;
   const found = /** @type {any[]} */ (r.found).filter((f) => f.url && f.url !== location.origin);
-  if (!found.length) return status('Keine weiteren AnMaCha Cast-Server im Netz dieses Servers gefunden', true);
+  if (!found.length) return status('Keine weiteren RadioStation-Server im Netz dieses Servers gefunden', true);
   const v = await formDialog('Gefundene Server', [
     { name: 'base', label: 'Server', value: found[0].url, options: found.map((f) => /** @type {[string, string]} */ ([f.url, `${f.name} · ${f.url}${f.lan ? '' : ' (nur lokal)'}`])) },
   ], 'Übernehmen');
   if (!v) return;
   const chosen = found.find((f) => f.url === v.base);
-  saveProfile({ base: v.base, name: chosen?.name ?? 'AnMaCha Cast', token: '', lastConnected: new Date().toISOString() });
+  saveProfile({ base: v.base, name: chosen?.name ?? 'RadioStation', token: '', lastConnected: new Date().toISOString() });
   status(`„${chosen?.name}“ gespeichert – unter „Server wechseln“ auswählbar (Anmeldung/Kopplung beim ersten Wechsel nötig)`);
 }
 
@@ -526,7 +526,7 @@ function onEvent(type, data) {
     case 'playout.state': if (S.playout) { S.playout.status = data; S.playoutAt = Date.now(); renderPlayout(); } break;
     case 'playout.level': S.srvLevel = data; S.srvLevelAt = Date.now(); break;
     case 'playout.log':
-      if (data.event === 'silence_manual') status('Stille auf Sendung – Deck starten oder Mikrofon einschalten (Manuell: AnMaCha Cast springt nicht selbst ein)', true);
+      if (data.event === 'silence_manual') status('Stille auf Sendung – Deck starten oder Mikrofon einschalten (Manuell: RadioStation springt nicht selbst ein)', true);
       else if (['encoder_crashed', 'silence_detected', 'decode_failed', 'autostart_failed'].includes(data.event)) status(`Engine: ${{ encoder_crashed: 'Encoder neu gestartet', silence_detected: 'Stille erkannt', decode_failed: 'Titel nicht lesbar', autostart_failed: 'Autostart fehlgeschlagen' }[/** @type {string} */ (data.event)]}${data.mediaId ? ` (${data.mediaId})` : ''}`, true);
       if (['playout_started', 'playout_stopped'].includes(data.event)) run(async () => { S.playout = await api.get(url('/playout')); S.mode = await api.get(url('/mode')); renderPlayout(); renderMode(); renderLibrary(); });
       break;
@@ -564,7 +564,7 @@ function applyBranding() {
     logo.textContent = S.station.name.split(/\s+/).map((/** @type {string} */ w) => w[0]).join('').slice(0, 3).toUpperCase();
     logo.classList.remove('has-img');
   }
-  document.title = `${S.station.name} · AnMaCha Cast Studio`;
+  document.title = `${S.station.name} · RadioStation`;
 }
 
 function renderStationSelect() {
@@ -875,7 +875,7 @@ async function editPlayout() {
     { name: 'silenceMs', label: 'Stille-Alarm nach (ms)', type: 'number', value: c.silenceMs ?? 10000 },
     { name: 'sourceId', label: 'Sendet als Quelle', value: c.sourceId ?? '', options: [['', 'Automation (Standard)'], ...S.sources.map((s) => /** @type {[string,string]} */ ([s.id, `P${s.priority} · ${s.name}`]))] },
     { name: 'autostart', label: 'Nach Neustart automatisch senden', type: 'checkbox', value: c.autostart ?? true },
-    { type: 'section', label: 'Zusatz-Streams (HLS)', hint: 'Apple HTTP Live Streaming direkt vom AnMaCha Cast-Server' },
+    { type: 'section', label: 'Zusatz-Streams (HLS)', hint: 'Apple HTTP Live Streaming direkt vom RadioStation-Server' },
     { name: 'hlsEnabled', label: 'Zusätzlich als HLS ausliefern', type: 'checkbox', value: !!c.hls?.enabled },
     { name: 'hlsBitrateKbps', label: 'HLS: Bitrate (kbit/s, AAC)', type: 'number', value: c.hls?.bitrateKbps ?? 128 },
     { name: 'hlsSegmentSeconds', label: 'HLS: Segmentlänge (Sekunden)', type: 'number', value: c.hls?.segmentSeconds ?? 6 },
@@ -1032,8 +1032,8 @@ async function editAudio() {
     { name: 'trebleDb', label: 'Höhen (dB, −12 … +12)', type: 'number', value: dsp.trebleDb ?? 0 },
     { name: 'stereoWidth', label: 'Stereo-Breite (%, 0 = mono, 100 = normal, bis 200)', type: 'number', value: dsp.stereoWidth ?? 100 },
     { name: 'agc', label: 'Auto-Gain (AGC, EBU R128)', type: 'checkbox', value: !!dsp.agc, hint: 'Hält die Summe auf der Ziel-Lautheit aus den Einstellungen' },
-    { type: 'section', label: 'Voice-Processing (Mikrofon / Line-In)', hint: 'Kette: Gate → Trittschall → Sprach-EQ → De-Esser → Kompressor – gilt für den Eingang am AnMaCha Cast-PC' },
-    { name: 'input', label: 'Eingang am AnMaCha Cast-PC', value: cfg.inputDevice ?? '', options: [['', '– kein Eingang –'], ...(dev.devices ?? []).map((/** @type {any} */ d) => /** @type {[string,string]} */ ([d.id, d.name]))] },
+    { type: 'section', label: 'Voice-Processing (Mikrofon / Line-In)', hint: 'Kette: Gate → Trittschall → Sprach-EQ → De-Esser → Kompressor – gilt für den Eingang am RadioStation-PC' },
+    { name: 'input', label: 'Eingang am RadioStation-PC', value: cfg.inputDevice ?? '', options: [['', '– kein Eingang –'], ...(dev.devices ?? []).map((/** @type {any} */ d) => /** @type {[string,string]} */ ([d.id, d.name]))] },
     { name: 'micGainDb', label: 'Mikrofon-Pegel (dB)', type: 'number', value: cfg.micGainDb ?? 0 },
     { name: 'micEq', label: 'Sprach-EQ', value: mic.eq ?? 'off', options: Object.entries(micEq).map(([k, l]) => /** @type {[string,string]} */ ([k, l])) },
     { name: 'micGate', label: 'Noise-Gate (0 = aus … 100)', type: 'number', value: mic.gate ?? 0, hint: 'Schließt zwischen den Sätzen – Raumrauschen und Lüfter verschwinden' },
@@ -1902,7 +1902,7 @@ async function editOutput(o) {
   const isNew = !o;
   const v = await formDialog(isNew ? 'Ausgang anlegen' : `Ausgang: ${o.name}`, [
     { name: 'name', label: 'Name', value: o?.name ?? 'Hauptstream', required: true },
-    { name: 'type', label: 'Typ', value: o?.type ?? 'icecast', options: [['icecast', 'Icecast (HTTP PUT)'], ['shoutcast', 'SHOUTcast v1/v2 (nur MP3/AAC)'], ...(isNew ? /** @type {[string,string][]} */ ([['lautfm', 'laut.fm (Live-Zugang per Token übernehmen)']]) : [])], hint: isNew ? 'laut.fm: nur Name und Priority nötig – im nächsten Schritt einmal das laut.fm-Token eingeben, Server/Mount/Passwort holt AnMaCha Cast automatisch.' : '' },
+    { name: 'type', label: 'Typ', value: o?.type ?? 'icecast', options: [['icecast', 'Icecast (HTTP PUT)'], ['shoutcast', 'SHOUTcast v1/v2 (nur MP3/AAC)'], ...(isNew ? /** @type {[string,string][]} */ ([['lautfm', 'laut.fm (Live-Zugang per Token übernehmen)']]) : [])], hint: isNew ? 'laut.fm: nur Name und Priority nötig – im nächsten Schritt einmal das laut.fm-Token eingeben, Server/Mount/Passwort holt RadioStation automatisch.' : '' },
     { name: 'host', label: 'Host', value: o?.host ?? '' },
     { name: 'port', label: 'Port', type: 'number', value: o?.port ?? 8000 },
     { name: 'mount', label: 'Mountpoint', value: o?.mount ?? '/stream' },
@@ -2272,12 +2272,12 @@ function bindStatic() {
   if (!isNativeApp() && ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
     $('btn-quit').hidden = false;
     $('btn-quit').addEventListener('click', async () => {
-      if (!confirm('AnMaCha Cast komplett beenden? Die Automation und alle Streams stoppen.')) return;
+      if (!confirm('RadioStation komplett beenden? Die Automation und alle Streams stoppen.')) return;
       // Im Windows-Programm beendet das Programm Engine und Fenster gemeinsam
       const host = /** @type {any} */ (window).chrome?.webview;
       if (host) return host.postMessage('quit');
       if (await run(() => api.post('/system/shutdown'))) {
-        document.body.replaceChildren(h('div', { class: 'empty', style: 'padding:40px' }, 'AnMaCha Cast wurde beendet. Dieses Fenster kann geschlossen werden.'));
+        document.body.replaceChildren(h('div', { class: 'empty', style: 'padding:40px' }, 'RadioStation wurde beendet. Dieses Fenster kann geschlossen werden.'));
       }
     });
   }
@@ -2502,10 +2502,10 @@ function jumpToSub(root, sub, tries = 15) {
 
 async function liquidsoapDialog() {
   const v = await formDialog('Liquidsoap als Sendeweg', [
-    { name: 'info', label: 'Wofür?', type: 'info', value: 'Optional: AnMaCha Cast sendet an Liquidsoap, Liquidsoap verteilt an alle Ausgänge, zum Beispiel auf einem Server mit stabiler Anbindung, mit zusätzlicher Dynamik oder mehreren Zielen. Das Skript wird aus deinen Ausgängen erzeugt. Passwörter stehen nicht darin, sie kommen aus Umgebungsvariablen.' },
-    { name: 'port', label: 'Harbor-Port (Eingang von AnMaCha Cast)', type: 'number', value: 8005 },
+    { name: 'info', label: 'Wofür?', type: 'info', value: 'Optional: RadioStation sendet an Liquidsoap, Liquidsoap verteilt an alle Ausgänge, zum Beispiel auf einem Server mit stabiler Anbindung, mit zusätzlicher Dynamik oder mehreren Zielen. Das Skript wird aus deinen Ausgängen erzeugt. Passwörter stehen nicht darin, sie kommen aus Umgebungsvariablen.' },
+    { name: 'port', label: 'Harbor-Port (Eingang von RadioStation)', type: 'number', value: 8005 },
     { name: 'mount', label: 'Harbor-Mount', value: 'anmachacast' },
-    { name: 'processing', label: 'Zusätzliche Liquidsoap-Dynamik (nrj)', type: 'checkbox', value: false, hint: 'Meist nicht nötig, weil die AnMaCha Cast-DSP schon verarbeitet' },
+    { name: 'processing', label: 'Zusätzliche Liquidsoap-Dynamik (nrj)', type: 'checkbox', value: false, hint: 'Meist nicht nötig, weil die RadioStation-DSP schon verarbeitet' },
   ], 'Skript herunterladen');
   if (!v) return;
   const q = `port=${v.port ?? 8005}&mount=${encodeURIComponent(v.mount)}&processing=${v.processing ? 1 : 0}`;
@@ -2513,7 +2513,7 @@ async function liquidsoapDialog() {
   if (!blob) return;
   download(blob, `anmachacast-${S.station.id}.liq`);
   const info = await run(() => api.get(url(`/liquidsoap?${q}&format=json`)));
-  status(`Skript gespeichert. Umgebungsvariablen setzen: ${info?.env.join(', ') ?? ''} – dann in AnMaCha Cast einen Icecast-Ausgang auf Port ${v.port ?? 8005}, Mount /${v.mount} anlegen.`);
+  status(`Skript gespeichert. Umgebungsvariablen setzen: ${info?.env.join(', ') ?? ''} – dann in RadioStation einen Icecast-Ausgang auf Port ${v.port ?? 8005}, Mount /${v.mount} anlegen.`);
 }
 
 // ---------- Web-Fernsteuerung (Webseiten, die AnMaCha Cast im Browser bedienen und live mitlesen) ----------
@@ -2522,7 +2522,7 @@ async function webRemote() {
   const cur = await run(() => api.get('/app/origins'));
   if (!cur) return;
   const v = await formDialog('Web-Fernsteuerung', [
-    { name: 'info', label: 'Wofür?', type: 'info', value: 'Webseiten aus dieser Liste dürfen AnMaCha Cast im Browser bedienen und den Sendebetrieb live mitlesen, z. B. ein Radio-Control-Center. Anmelden müssen sie sich trotzdem: per Kopplungscode oder Benutzerkonto.' },
+    { name: 'info', label: 'Wofür?', type: 'info', value: 'Webseiten aus dieser Liste dürfen RadioStation im Browser bedienen und den Sendebetrieb live mitlesen, z. B. ein Radio-Control-Center. Anmelden müssen sie sich trotzdem: per Kopplungscode oder Benutzerkonto.' },
     { name: 'origins', label: 'Erlaubte Webseiten (eine pro Zeile)', type: 'textarea', value: cur.webOrigins.join('\n'), hint: 'Nur die Adresse ohne Pfad, z. B. https://control.meinradio.de. Leer = keine Webseite erlaubt.' },
     { name: 'pair', label: 'Danach Kopplungscode für die Webseite anzeigen', type: 'checkbox', value: false },
     { name: 'role', label: 'Rechte der Webseite', value: 'operator', options: [['operator', 'Sendeleitung (alles im Sendebetrieb)'], ['dj', 'Moderation (live gehen, Carts, Queue)'], ['editor', 'Redaktion'], ['viewer', 'Nur ansehen']] },
@@ -2540,7 +2540,7 @@ async function webRemote() {
   const addr = [location.origin, ...(c?.listening ? c.addresses : [])].filter((x, i, a) => a.indexOf(x) === i).join(' · ');
   await formDialog('Kopplungscode für die Webseite', [
     { name: 'code', label: 'Kopplungscode', type: 'info', value: `${p.code.slice(0, 3)} ${p.code.slice(3)}` },
-    { name: 'addr', label: 'AnMaCha Cast-Adresse', type: 'info', value: addr },
+    { name: 'addr', label: 'RadioStation-Adresse', type: 'info', value: addr },
     { name: 'valid', label: 'Gültig', type: 'info', value: `einmalig, bis ${until} Uhr` },
   ], 'Fertig');
 }
@@ -2552,13 +2552,13 @@ async function remoteLink() {
   if (!cur) return;
   const STATE = { off: 'aus', connecting: 'verbindet …', online: '✓ verbunden', error: '⚠ Fehler' };
   const v = await formDialog('Fernzugriff ohne Portfreigabe', [
-    { name: 'info', label: 'Wofür?', type: 'info', value: 'AnMaCha Cast verbindet sich selbst mit einem Vermittler, z. B. deinem Radio-Control-Center. So ist dieses AnMaCha Cast auch hinter dem Router (Studio-PC) von überall live sichtbar und steuerbar, ohne Portfreigabe.' },
+    { name: 'info', label: 'Wofür?', type: 'info', value: 'RadioStation verbindet sich selbst mit einem Vermittler, z. B. deinem Radio-Control-Center. So ist dieses RadioStation auch hinter dem Router (Studio-PC) von überall live sichtbar und steuerbar, ohne Portfreigabe.' },
     ...(cur.configured ? [{ name: 'status', label: `Status${cur.name ? ` (${cur.name})` : ''}`, type: 'info', value: `${STATE[cur.state] ?? cur.state}${cur.error ? ` – ${cur.error}` : ''}` }] : []),
     { name: 'code', label: cur.configured ? 'Neuer Verbindungscode (leer = unverändert)' : 'Verbindungscode', value: '', hint: 'Beginnt mit „adl1.“ – im Control Center unter „Mit AnMaCha Cast verbinden → Fernzugriff anlegen“ erzeugen' },
     { name: 'role', label: 'Rechte über den Fernzugriff', value: cur.role ?? 'operator', options: [['operator', 'Sendeleitung (alles im Sendebetrieb)'], ['dj', 'Moderation (live gehen, Carts, Queue)'], ['editor', 'Redaktion'], ['viewer', 'Nur ansehen']] },
     { name: 'scope', label: 'Sender', value: !cur.configured || cur.stationIds.includes('*') ? 'all' : 'one', options: [['all', 'Alle Sender'], ['one', `Nur „${S.station.name}“`]] },
     { name: 'enabled', label: 'Fernzugriff aktiv', type: 'checkbox', value: cur.configured ? cur.enabled : true },
-    { name: 'feed', label: 'Sendesignal übergeben erlauben (der Vermittler darf das Programm dieses AnMaCha Cast auf Sendung nehmen)', type: 'checkbox', value: !!cur.feed },
+    { name: 'feed', label: 'Sendesignal übergeben erlauben (der Vermittler darf das Programm dieses RadioStation auf Sendung nehmen)', type: 'checkbox', value: !!cur.feed },
     ...(cur.feeding?.length ? [{ name: 'feeding', label: 'Übergabe läuft', type: 'info', value: `Sendesignal geht gerade an den Vermittler (${cur.feeding.join(', ')})` }] : []),
     ...(cur.configured ? [{ name: 'remove', label: 'Fernzugriff entfernen (Zugang widerrufen)', type: 'checkbox', value: false }] : []),
   ], 'Speichern');
@@ -2582,16 +2582,16 @@ async function androidApp() {
   const base = c.addresses[0] ?? location.origin;
   const v = await formDialog('Android-App', [
     { name: 'info', label: 'Offizielle AnMaCha Cast-App', type: 'info', value: 'Die App steuert diesen AnMaCha Cast per Touch und sendet mit MIC LIVE als Live-Quelle. Auf dem Handy im selben WLAN öffnen:' },
-    { name: 'dl', label: 'APK herunterladen (im Handy-Browser öffnen)', type: 'info', value: c.listening ? `${base}/download/AnMaCha-Cast-Android.apk` : 'Erst „Im Netzwerk erreichbar“ einschalten und AnMaCha Cast neu starten' },
-    { name: 'lan', label: 'Im Netzwerk erreichbar (nötig für Handy und andere PCs)', type: 'checkbox', value: c.lan, hint: c.restartNeeded ? '⚠ Wird nach einem Neustart von AnMaCha Cast aktiv. Windows fragt einmalig nach der Firewall-Freigabe.' : c.listening ? `Erreichbar unter: ${c.addresses.join(' · ') || '–'}` : 'Zurzeit nur auf diesem PC erreichbar' },
-    { name: 'pair', label: 'Gerät koppeln (Kopplungscode anzeigen)', type: 'checkbox', value: c.listening, hint: 'In der App bei „Mit AnMaCha Cast verbinden“ Adresse und Code eingeben – ein Benutzerkonto ist nicht nötig' },
+    { name: 'dl', label: 'APK herunterladen (im Handy-Browser öffnen)', type: 'info', value: c.listening ? `${base}/download/AnMaCha-Cast-Android.apk` : 'Erst „Im Netzwerk erreichbar“ einschalten und RadioStation neu starten' },
+    { name: 'lan', label: 'Im Netzwerk erreichbar (nötig für Handy und andere PCs)', type: 'checkbox', value: c.lan, hint: c.restartNeeded ? '⚠ Wird nach einem Neustart von RadioStation aktiv. Windows fragt einmalig nach der Firewall-Freigabe.' : c.listening ? `Erreichbar unter: ${c.addresses.join(' · ') || '–'}` : 'Zurzeit nur auf diesem PC erreichbar' },
+    { name: 'pair', label: 'Gerät koppeln (Kopplungscode anzeigen)', type: 'checkbox', value: c.listening, hint: 'In der App bei „Mit RadioStation verbinden“ Adresse und Code eingeben – ein Benutzerkonto ist nicht nötig' },
     { name: 'role', label: 'Rechte des Geräts', value: 'operator', options: [['operator', 'Sendeleitung (alles im Sendebetrieb)'], ['dj', 'Moderation (live gehen, Carts, Queue)'], ['editor', 'Redaktion'], ['viewer', 'Nur ansehen']] },
     { name: 'devices', label: 'Gekoppelte Geräte verwalten', type: 'checkbox', value: false },
   ], 'Übernehmen');
   if (!v) return;
   if (v.lan !== c.lan) {
     const r = await run(() => api.put('/app/network', { lan: v.lan }));
-    if (r?.restartNeeded) status('Netzwerk-Einstellung gespeichert – bitte AnMaCha Cast neu starten (Tray/Fenster schließen und neu öffnen)');
+    if (r?.restartNeeded) status('Netzwerk-Einstellung gespeichert – bitte RadioStation neu starten (Tray/Fenster schließen und neu öffnen)');
   }
   if (v.pair) await showPairing(v.role, base);
   if (v.devices) await manageDevices();
@@ -2620,10 +2620,10 @@ async function showPairing(role, base) {
     h('h3', {}, 'Gerät koppeln'),
     ...(addr ? [
       h('img', { src: qrDataUrl(`${addr}/#pair=${p.code}`), alt: 'QR-Code zum Koppeln', style: 'display:block;margin:0 auto 10px;image-rendering:pixelated;width:200px;height:200px' }),
-      h('p', { class: 'muted', style: 'text-align:center;margin:0 0 12px' }, 'In der Android-App „Per QR-Code koppeln“ wählen und scannen – oder mit der Handy-Kamera: öffnet AnMaCha Cast im Browser und koppelt automatisch.'),
+      h('p', { class: 'muted', style: 'text-align:center;margin:0 0 12px' }, 'In der Android-App „Per QR-Code koppeln“ wählen und scannen – oder mit der Handy-Kamera: öffnet RadioStation im Browser und koppelt automatisch.'),
     ] : []),
     h('div', { class: 'field' }, h('label', {}, 'Kopplungscode'), h('output', {}, `${p.code.slice(0, 3)} ${p.code.slice(3)}`)),
-    h('div', { class: 'field' }, h('label', {}, 'Server-Adresse in der App'), h('output', {}, addr ? (viaProxy ? addr : p.addresses.join(' · ') || base) : 'Erst „Im Netzwerk erreichbar“ einschalten und AnMaCha Cast neu starten')),
+    h('div', { class: 'field' }, h('label', {}, 'Server-Adresse in der App'), h('output', {}, addr ? (viaProxy ? addr : p.addresses.join(' · ') || base) : 'Erst „Im Netzwerk erreichbar“ einschalten und RadioStation neu starten')),
     h('div', { class: 'field' }, h('label', {}, 'Gültig'), h('output', {}, `einmalig, bis ${until} Uhr · Sender „${S.station.name}“`)),
     h('div', { class: 'dialog-actions' }, h('button', { class: 'btn primary', value: 'ok', formnovalidate: true }, 'Fertig')),
   );

@@ -75,22 +75,22 @@ export async function testConnection(address, auth, opts) {
       id: 'reach', label: 'Server erreichbar', ok: false, detail: 'Keine Antwort',
       hint: base.startsWith('https:')
         ? 'Prüfe Adresse und Zertifikat (HTTPS über den Reverse Proxy).'
-        : 'Prüfe: gleiches WLAN? Am PC in AnMaCha Cast „Android-App → Im Netzwerk erreichbar“ eingeschaltet und AnMaCha Cast neu gestartet? Windows-Firewall-Freigabe bestätigt?',
+        : 'Prüfe: gleiches WLAN? Am PC in RadioStation „Android-App → Im Netzwerk erreichbar“ eingeschaltet und RadioStation neu gestartet? Windows-Firewall-Freigabe bestätigt?',
     });
     return done(base);
   }
 
   // 3 Ist das AnMaCha Cast?
   if (!health || health.name !== 'AnMaCha Cast') {
-    push({ id: 'anmachacast', label: 'AnMaCha Cast erkannt', ok: false, detail: 'Unter dieser Adresse antwortet kein AnMaCha Cast', hint: 'Port prüfen (Standard 8750).' });
+    push({ id: 'anmachacast', label: 'RadioStation erkannt', ok: false, detail: 'Unter dieser Adresse antwortet kein RadioStation', hint: 'Port prüfen (Standard 8750).' });
     return done(base);
   }
-  push({ id: 'anmachacast', label: 'AnMaCha Cast erkannt', ok: true, detail: `Version ${health.version ?? '?'}` });
+  push({ id: 'anmachacast', label: 'RadioStation erkannt', ok: true, detail: `Version ${health.version ?? '?'}` });
 
   // 4 Version
   const major = Number(String(health.api ?? '0').split('.')[0]);
   if (!health.api || major < CLIENT_API_MAJOR) {
-    push({ id: 'version', label: 'Version passt', ok: false, detail: 'AnMaCha Cast Server benötigt ein Update', hint: 'Den PC/Server auf die aktuelle AnMaCha Cast-Version aktualisieren.' });
+    push({ id: 'version', label: 'Version passt', ok: false, detail: 'RadioStation Server benötigt ein Update', hint: 'Den PC/Server auf die aktuelle RadioStation-Version aktualisieren.' });
     return done(base);
   }
   if (major > CLIENT_API_MAJOR) {
@@ -113,7 +113,7 @@ export async function testConnection(address, auth, opts) {
       const d = await r.json().catch(() => ({}));
       if (!r.ok) {
         const st = await timed(`${base}/api/v1/auth/status`).then((x) => x.json()).catch(() => ({}));
-        const hint = st.users === false ? 'Auf diesem AnMaCha Cast gibt es keine Benutzerkonten – mit Kopplungscode verbinden (am PC: „Android-App → Gerät koppeln“).' : undefined;
+        const hint = st.users === false ? 'Auf diesem RadioStation gibt es keine Benutzerkonten – mit Kopplungscode verbinden (am PC: „Android-App → Gerät koppeln“).' : undefined;
         return push({ id: 'login', label: 'Anmeldung', ok: false, detail: d.message ?? `Fehler ${r.status}`, hint }), done(base);
       }
       token = d.token;
@@ -136,7 +136,7 @@ export async function testConnection(address, auth, opts) {
     // Bei gleicher Herkunft (Browser direkt auf dem Server) bleibt „base“ bisher leer – für die
     // Serverliste (mehrere Instanzen wechseln) braucht es aber eine feste Adresse, sonst taucht der
     // gerade genutzte Server selbst nie unter „Gespeicherte Server“ auf.
-    return done(base || (!opts.native ? location.origin : base), { token, serverName: stations[0]?.name ?? 'AnMaCha Cast' });
+    return done(base || (!opts.native ? location.origin : base), { token, serverName: stations[0]?.name ?? 'RadioStation' });
   } catch {
     push({ id: 'rights', label: 'Rechte', ok: false, detail: 'Abfrage fehlgeschlagen' });
     return done(base);

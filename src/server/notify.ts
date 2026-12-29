@@ -82,7 +82,7 @@ export function alertText(p: NotifyPayload): string {
     encoder_crashed: 'Encoder abgestürzt – Neustart läuft',
     stream_error: `Stream-Fehler: ${d.output ?? ''} – ${d.error ?? ''}`,
   };
-  return `⚠️ AnMaCha Cast ${p.station}: ${what[p.event] ?? p.event}`;
+  return `⚠️ RadioStation ${p.station}: ${what[p.event] ?? p.event}`;
 }
 
 type Fetch = typeof fetch;
@@ -163,7 +163,7 @@ export class Notifier {
   }
 
   async deliverEmail(cfg: EmailConfig, text: string, payload?: NotifyPayload): Promise<boolean> {
-    const subject = payload ? `AnMaCha Cast – ${payload.event}` : 'AnMaCha Cast – Testmeldung';
+    const subject = payload ? `RadioStation – ${payload.event}` : 'RadioStation – Testmeldung';
     return this.sendCustomEmail(cfg, subject, text);
   }
 

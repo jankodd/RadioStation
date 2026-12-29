@@ -29,7 +29,7 @@ export function mountListeners(root, ctx) {
         h('div', { class: 'listener-hero-actions' },
           h('span', { class: 'listener-count' }, `${d.unread} neu`),
           h('button', { class: 'btn small', onclick: () => settings(c) }, 'Einstellungen'))),
-      !any ? card('Hörerbereich ist aus', h('p', {}, 'Hörer können Musik wünschen, grüßen, abstimmen und Sprachnachrichten schicken – sobald du es unter „Einstellungen“ einschaltest. Alles läuft über AnMaCha Cast, mit Schutz vor Missbrauch.')) : null,
+      !any ? card('Hörerbereich ist aus', h('p', {}, 'Hörer können Musik wünschen, grüßen, abstimmen und Sprachnachrichten schicken – sobald du es unter „Einstellungen“ einschaltest. Alles läuft über RadioStation, mit Schutz vor Missbrauch.')) : null,
       widgetCard(c),
       card('Posteingang',
         ...(d.items.length ? d.items.map((/** @type {any} */ it) => h('div', { class: `inbox-item${it.status === 'new' ? ' new' : ''}` },
@@ -41,7 +41,7 @@ export function mountListeners(root, ctx) {
           h('div', { class: 'row' },
             it.wishId ? h('button', { class: 'btn small primary', title: 'Wunsch an die laut Sendeplan laufende laut.fm-Playlist hängen (wird nach dem Abspielen wieder entfernt)', onclick: () => act(it, 'queue') }, 'Jetzt bei laut.fm einreihen')
               : it.kind !== 'message' ? h('button', { class: 'btn small primary', onclick: () => act(it, 'queue') }, it.kind === 'voice' ? 'In Bibliothek + Queue' : 'In die Queue') : null,
-            d.lautfm && (it.kind === 'message' || it.kind === 'voice') ? h('button', { class: 'btn small', title: 'Automation: in die laufende laut.fm-Playlist · Live über AnMaCha Cast: als Nächstes in die Warteschlange · Live mit anderer Software: in die Mediathek (Ordner „Hörer“) und Text zum Vorlesen', onclick: () => run(async () => {
+            d.lautfm && (it.kind === 'message' || it.kind === 'voice') ? h('button', { class: 'btn small', title: 'Automation: in die laufende laut.fm-Playlist · Live über RadioStation: als Nächstes in die Warteschlange · Live mit anderer Software: in die Mediathek (Ordner „Hörer“) und Text zum Vorlesen', onclick: () => run(async () => {
               const r = await ctx.api.post(ctx.url(`/inbox/${encodeURIComponent(it.id)}/air`));
               status(r.air?.skipped ?? (r.air?.mode === 'automation' ? `„${r.air?.title}“ wird erzeugt und bei laut.fm eingereiht` : `${r.air?.note}${r.air?.text ? ` Zum Vorlesen: „${r.air.text}“` : ''}`), !!r.air?.skipped);
               show();
@@ -219,7 +219,7 @@ export function mountListeners(root, ctx) {
 
   /**
    * Widgets & eigene Website: Wunschbox, Grüße, Sprachnachricht, Voting, Umfrage, Formular oder Player – als direkte
-   * Adresse auf dem AnMaCha-Cast-Server, als Einbett-Code oder als einzelne Datei für den eigenen Webspace.
+   * Adresse auf dem RadioStation-Server, als Einbett-Code oder als einzelne Datei für den eigenen Webspace.
    * @param {any} c Hörerbereich-Einstellungen
    */
   function widgetCard(c) {
@@ -244,7 +244,7 @@ export function mountListeners(root, ctx) {
       out.replaceChildren(...[
         off ? h('p', {}, '⚠ Diese Funktion ist im Hörerbereich noch aus – oben unter „Einstellungen“ einschalten, sonst zeigt das Widget nur einen Hinweis.') : null,
         !w.publicUrl ? h('p', { class: 'muted small' }, `Ohne öffentliche Adresse gilt ${w.origin} – das funktioniert nur, wenn Hörer diesen Server so erreichen.`) : null,
-        h('h3', {}, '1 · Direkte Adresse (auf deinem AnMaCha-Cast-Server)'),
+        h('h3', {}, '1 · Direkte Adresse (auf deinem RadioStation-Server)'),
         h('div', { class: 'row' }, h('code', { style: 'overflow-wrap:anywhere' }, w.url), h('button', { class: 'btn small', onclick: () => copy(w.url, 'Adresse') }, 'Kopieren'), h('a', { class: 'btn small', href: w.url, target: '_blank', rel: 'noopener' }, 'Öffnen')),
         h('h3', {}, '2 · In deine Website einbetten'),
         h('div', { class: 'row' }, h('code', { style: 'overflow-wrap:anywhere' }, w.script), h('button', { class: 'btn small', onclick: () => copy(w.script, 'Skript-Code') }, 'Kopieren')),
@@ -260,9 +260,9 @@ export function mountListeners(root, ctx) {
     theme.onchange = () => { wState.theme = theme.value; load(); };
     accent.onchange = () => { wState.accent = accent.value.slice(1); load(); };
     box.append(
-      h('p', { class: 'muted' }, 'Wunschbox, Grüße, Sprachnachricht, Voting, Umfrage, Formular oder Player für deine eigene Website – über deinen AnMaCha-Cast-Server oder als Datei auf deinem eigenen Webspace.'),
+      h('p', { class: 'muted' }, 'Wunschbox, Grüße, Sprachnachricht, Voting, Umfrage, Formular oder Player für deine eigene Website – über deinen RadioStation-Server oder als Datei auf deinem eigenen Webspace.'),
       h('div', { class: 'row' }, kind, theme, accent),
-      h('div', { class: 'row' }, h('span', {}, 'Öffentliche Adresse deines AnMaCha-Cast-Servers:'), pub, h('button', { class: 'btn small', onclick: () => run(async () => {
+      h('div', { class: 'row' }, h('span', {}, 'Öffentliche Adresse deines RadioStation-Servers:'), pub, h('button', { class: 'btn small', onclick: () => run(async () => {
         Object.assign(c, await ctx.api.put(ctx.url('/listener'), { publicUrl: pub.value }));
         status(pub.value ? 'Öffentliche Adresse gespeichert' : 'Öffentliche Adresse entfernt');
         load();

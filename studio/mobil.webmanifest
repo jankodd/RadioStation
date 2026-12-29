@@ -1,6 +1,6 @@
 {
-  "name": "AnMaCha Cast Mobil",
-  "short_name": "AnMaCha Cast",
+  "name": "RadioStation Mobil",
+  "short_name": "RadioStation",
   "start_url": "mobil.html",
   "scope": "./",
   "display": "standalone",

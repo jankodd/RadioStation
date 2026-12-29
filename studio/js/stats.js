@@ -56,7 +56,7 @@ function tickLabel(t, step) {
  */
 export function lineChart(pts, step) {
   const W = 760, H = 200, L = 36, B = 24, T = 10;
-  if (pts.length < 2) return h('div', { class: 'empty' }, 'Noch keine Hörerdaten im Zeitraum – sobald ein Ausgang verbunden ist, sammelt AnMaCha Cast alle 30 s die Hörerzahl.');
+  if (pts.length < 2) return h('div', { class: 'empty' }, 'Noch keine Hörerdaten im Zeitraum – sobald ein Ausgang verbunden ist, sammelt RadioStation alle 30 s die Hörerzahl.');
   const max = Math.max(1, ...pts.map((p) => p.peak));
   const x = (/** @type {number} */ i) => L + (i / (pts.length - 1)) * (W - L - 8);
   const y = (/** @type {number} */ v) => T + (1 - v / max) * (H - T - B);

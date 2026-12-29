@@ -94,7 +94,7 @@ export function mountOverview(root, ctx) {
     root.replaceChildren(
       h('section', { class: 'ov-hero' },
         h('div', { class: 'ov-hero-copy' },
-          h('span', { class: 'ov-kicker' }, 'ANMACHA CAST CONTROL'),
+          h('span', { class: 'ov-kicker' }, 'RADIOSTATION CONTROL'),
           h('h1', {}, 'Dein Radio. Deine Kontrolle.'),
           h('p', {}, 'Sender, Automation, Streams und Studio auf einen Blick – ohne erfundene Statuswerte.')),
         h('div', { class: 'ov-hero-stats' },
@@ -104,7 +104,7 @@ export function mountOverview(root, ctx) {
       h('section', { class: 'panel ov-stations-panel' },
         h('div', { class: 'panel-head' },
           h('h2', {}, 'Senderübersicht'),
-          h('span', { class: 'muted' }, `Live-Daten aus der aktuellen AnMaCha Cast-Instanz · Stand ${new Date(syncedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`),
+          h('span', { class: 'muted' }, `Live-Daten aus der aktuellen RadioStation-Instanz · Stand ${new Date(syncedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`),
           h('button', { class: 'btn small', onclick: show, title: 'Hörerzahlen und Status neu laden' }, '⟳ Sync')),
         h('div', { class: 'ov-sort' }, h('span', {}, 'Sortieren:'),
           ...SORTS.map(([k, l]) => h('button', { class: `ov-sort-btn${sortMode === k ? ' active' : ''}`, onclick: () => setSort(k) }, l))),

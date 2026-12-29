@@ -337,7 +337,7 @@ export class ProgrammchefHoerer {
         if (same && input.adopt !== true) throw new AppError(409, 'adopt_needed', `Es gibt schon eine Playlist „${WISH_TITLE}“. Sie wird mit den Wünschen überschrieben – mit „vorhandene verwenden“ bestätigen.`);
         if (same) pid = same.id;
         else if (next.enabled) {
-          const r = await this.pc.ra<{ id?: number }>(sid, 'POST', '/playlists', { title: WISH_TITLE, description: 'Hörerwünsche – wird von AnMaCha Cast automatisch befüllt', color: '#ff4081', shuffled: false });
+          const r = await this.pc.ra<{ id?: number }>(sid, 'POST', '/playlists', { title: WISH_TITLE, description: 'Hörerwünsche – wird von RadioStation automatisch befüllt', color: '#ff4081', shuffled: false });
           pid = Number(r?.id ?? 0) || ((await this.pc.playlists(sid)).find((x) => x.title === WISH_TITLE)?.id ?? 0);
           if (!pid) throw new AppError(502, 'create_failed', `Die Playlist „${WISH_TITLE}“ konnte nicht angelegt werden`);
         }

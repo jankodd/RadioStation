@@ -151,7 +151,7 @@ export async function hoererSection(ctx, card) {
       info,
       h('h3', {}, 'Wünsche'), list),
     card('Grüße & Sprachnachrichten auf Sendung',
-      h('p', { class: 'muted' }, 'Grüße aus dem Hörerbereich formuliert die KI zu einem kurzen Gruß (nur Vorname, ohne Links/Telefonnummern, Unpassendes wird übersprungen), die Stimme spricht ihn. Sprachnachrichten laufen im Original. Wohin, entscheidet AnMaCha Cast selbst: bei laut.fm-Automation in die laufende Playlist (danach gelöscht), bei deiner Live-Sendung über AnMaCha Cast als Nächstes in die Warteschlange, bei Live mit anderer Software in die Mediathek mit Text zum Vorlesen.'),
+      h('p', { class: 'muted' }, 'Grüße aus dem Hörerbereich formuliert die KI zu einem kurzen Gruß (nur Vorname, ohne Links/Telefonnummern, Unpassendes wird übersprungen), die Stimme spricht ihn. Sprachnachrichten laufen im Original. Wohin, entscheidet RadioStation selbst: bei laut.fm-Automation in die laufende Playlist (danach gelöscht), bei deiner Live-Sendung über RadioStation als Nächstes in die Warteschlange, bei Live mit anderer Software in die Mediathek mit Text zum Vorlesen.'),
       !v.voice ? h('p', {}, '⚠ Für gesprochene Grüße unter „KI-Studio & Anbieter“ eine Stimme wählen.') : null,
       h('div', { class: 'row-btns' }, liveLine, h('button', { class: 'btn small ghost', title: 'Neu prüfen', onclick: () => run(loadLive) }, '↻'), h('button', { class: 'btn small', onclick: loadLivePl }, 'Live-Playlisten …')),
       livePl,

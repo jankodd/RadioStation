@@ -1,6 +1,6 @@
 // @ts-check
 // AnMaCha Cast Mobil – die Android-Betriebsarten (Go Live, Studio, Radioadmin) als installierbare Web-App
-// (PWA, u. a. für iPhone/iPad). Sie steuert einen AnMaCha-Cast-Server; das Mikrofon geht als Live-Quelle dorthin.
+// (PWA, u. a. für iPhone/iPad). Sie steuert einen RadioStation-Server; das Mikrofon geht als Live-Quelle dorthin.
 
 import { Api, ApiError, readToken, saveServer, saveToken, serverBase } from './api.js';
 import { lsGet, lsSet } from './legacy-storage.js';
@@ -72,7 +72,7 @@ function loginView() {
     const base = serverBase();
     msg.textContent = '';
     try {
-      if (!base && location.hostname.endsWith('.github.io')) throw new Error('Bitte die Adresse deines AnMaCha-Cast-Servers eintragen (https://…).');
+      if (!base && location.hostname.endsWith('.github.io')) throw new Error('Bitte die Adresse deines RadioStation-Servers eintragen (https://…).');
       if (base.startsWith('http://') && location.protocol === 'https:') throw new Error('Diese Seite läuft über HTTPS – der Server muss ebenfalls mit https:// erreichbar sein.');
       let t = /** @type {HTMLInputElement} */ (token).value.trim();
       if (!t) {
@@ -87,7 +87,7 @@ function loginView() {
       msg.textContent = e instanceof Error ? e.message : String(e);
     }
   };
-  media().replaceChildren(card('Mit AnMaCha Cast verbinden',
+  media().replaceChildren(card('Mit RadioStation verbinden',
     h('p', { class: 'muted' }, 'Server-Adresse, Benutzer und Passwort (oder ein API-Token) eingeben. Für das Mikrofon muss die Adresse mit https:// beginnen.'),
     server, h('div', { style: 'height:8px' }), user, h('div', { style: 'height:8px' }), pass, h('div', { style: 'height:8px' }), token, msg,
     h('div', { style: 'height:8px' }), h('button', { class: 'btn primary', onclick: go }, 'Verbinden')));

@@ -28,7 +28,7 @@
   const logo = (/** @type {any} */ s, /** @type {string} */ cls) => h('div', { class: cls, style: s.logo ? `background-image:url(${s.logo.replace(/^\//, '')})` : '' }, s.logo ? '' : initials(s.name));
   const foot = () => h('div', { class: 'foot' },
     h('a', { href: link('sender.html') }, 'Sender'), '·', h('a', { href: link('sendeplan.html') }, 'Sendeplan'), '·', h('a', { href: link('charts.html') }, 'Charts'), '·', h('a', { href: 'netzwerk.html' }, 'Netzwerk'), '·', h('a', { href: 'status.html' }, 'Stream-Status'),
-    h('div', {}, 'Powered by AnMaCha Cast'));
+    h('div', {}, 'RadioStation · Basiert auf AnMaCha Cast – ursprünglich entwickelt von Ricardo Ramon Reimer Wiebe / RicoReWi'));
   const fail = (/** @type {string} */ m) => root.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: 'card empty' }, m), foot()));
   // Ankündigungs-Banner / Wartungsmeldung (Admin → Ankündigung & Wartung) oben auf jeder öffentlichen Seite
   const siteBars = () => fetch('api/v1/public/site').then((r) => r.json()).then((site) => {
@@ -124,7 +124,7 @@
 
   async function netzwerk() {
     const d = await get('network');
-    document.title = 'AnMaCha Cast · Netzwerk';
+    document.title = 'RadioStation · Netzwerk';
     const list = /** @type {any[]} */ (d.stations);
     const grid = h('div', { class: 'net' });
     const input = /** @type {HTMLInputElement} */ (h('input', { class: 'search', placeholder: 'Sender oder Genre suchen …' }));
@@ -140,7 +140,7 @@
     input.addEventListener('input', draw);
     draw();
     root.replaceChildren(h('div', { class: 'wrap' },
-      h('div', { class: 'hero' }, h('div', { class: 'logo' }, '📡'), h('div', {}, h('span', { class: 'kicker' }, 'Netzwerk'), h('h1', {}, 'Alle Sender'), h('div', { class: 'tag' }, `${list.length} Sender auf dieser AnMaCha Cast-Instanz – live sortiert nach Hörern.`))),
+      h('div', { class: 'hero' }, h('div', { class: 'logo' }, '📡'), h('div', {}, h('span', { class: 'kicker' }, 'Netzwerk'), h('h1', {}, 'Alle Sender'), h('div', { class: 'tag' }, `${list.length} Sender auf dieser RadioStation-Instanz – live sortiert nach Hörern.`))),
       input, grid, foot()));
   }
 

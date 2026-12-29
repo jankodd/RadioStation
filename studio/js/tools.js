@@ -54,7 +54,7 @@ export function mountTools(root, ctx) {
     root.replaceChildren(
       h('section', { class: 'panel' },
         h('div', { class: 'panel-head' }, h('h2', {}, 'Cast Tools')),
-        h('p', { class: 'muted' }, 'Werkzeuge für Audio, Bilder, Video, Logos, Texte und bewegte Grafiken – die originalen Open-Source-Anwendungen, geprüft aus dem offiziellen Release geladen, sobald du sie brauchst. Sie öffnen sich in einem eigenen Tab und laufen ganz in deinem Browser: Dateien öffnest und speicherst du dort über „Öffnen“ und „Exportieren“, danach in AnMaCha Cast hochladen (z. B. unter Tracks oder Jingles & IDs). Am Windows-PC gibt es dieselben Werkzeuge als Desktop-Programme in der AnMaCha-Cast-App.'),
+        h('p', { class: 'muted' }, 'Werkzeuge für Audio, Bilder, Video, Logos, Texte und bewegte Grafiken – die originalen Open-Source-Anwendungen, geprüft aus dem offiziellen Release geladen, sobald du sie brauchst. Sie öffnen sich in einem eigenen Tab und laufen ganz in deinem Browser: Dateien öffnest und speicherst du dort über „Öffnen“ und „Exportieren“, danach in RadioStation hochladen (z. B. unter Tracks oder Jingles & IDs). Am Windows-PC gibt es dieselben Werkzeuge als Desktop-Programme in der AnMaCha-Cast-App.'),
         h('div', { class: 'tools-grid' }, ...tools.map((t) => {
           const loading = busy.has(t.id) || t.installing;
           return h('div', { class: 'tool-card' },

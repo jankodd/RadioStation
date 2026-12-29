@@ -1,0 +1,32 @@
+name: Original-Update
+
+# Holt wöchentlich neue Änderungen des Originalprojekts und schlägt sie als Pull Request im eigenen Repository vor.
+# Das Original wird nur gelesen. Einrichtung und Bedienung: docs/ORIGINAL_UPDATE.md
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * 6'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: original-update
+  cancel-in-progress: false
+
+jobs:
+  vorschlagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: false
+          token: ${{ secrets.ORIGINAL_UPDATE_TOKEN || github.token }}
+      - name: Neue Änderungen als Pull Request vorschlagen
+        env:
+          GH_TOKEN: ${{ secrets.ORIGINAL_UPDATE_TOKEN || github.token }}
+        run: scripts/original-update.sh

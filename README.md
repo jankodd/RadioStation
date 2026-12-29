@@ -21,7 +21,7 @@ Start mit Docker: `docker compose up -d`, danach `http://<server>:8750` öffnen.
 
 ---
 
-Ab hier folgt die Beschreibung des Originalprojekts. Downloads, Demo und Releases dort sind die offiziellen von AnMaCha Cast und enthalten die Erweiterungen dieses Forks nicht.
+Ab hier folgt die Beschreibung der Grundlage AnMaCha Cast. Neue Änderungen des Originals lassen sich über [docs/ORIGINAL_UPDATE.md](docs/ORIGINAL_UPDATE.md) übernehmen.
 
 ## 🎛️ AnMaCha Cast
 
@@ -60,7 +60,7 @@ eine **öffentliche Adresse** für den eigenen Server (z. B. per Tailscale Funne
 Alles, was Studio und Apps können, steht auch per **REST-API** zur Verfügung – über 330 Endpunkte in 20 Bereichen, mit Rechten je Schlüssel.
 Die [**API-Referenz**](docs/API-REFERENCE.md) und die [**OpenAPI-Spezifikation**](docs/openapi.json) werden aus dem Code erzeugt und von Tests geprüft;
 auf jedem Server gibt es zusätzlich die interaktive Dokumentation unter `/api-docs.html` und die Spezifikation unter `/api/v1/openapi.json`.
-Einstieg, Anmeldung, Rechte, App-Kopplung und Beispiele: [docs/API.md](docs/API.md) · [Interaktive API-Doku auf der Projektseite](https://ricorewioriginal-collab.github.io/anmacha_cast/api.html).
+Einstieg, Anmeldung, Rechte, App-Kopplung und Beispiele: [docs/API.md](docs/API.md).
 
 ---
 
@@ -73,43 +73,19 @@ Einstieg, Anmeldung, Rechte, App-Kopplung und Beispiele: [docs/API.md](docs/API.
 
 <details><summary><strong>🖼️ Weitere Screenshots anzeigen</strong></summary><br><table><tr><td align="center"><a href="docs/screenshots/view-planning.png"><img src="docs/screenshots/view-planning.png" width="220" alt="Sendeplanung"></a><br>Sendeplanung</td><td align="center"><a href="docs/screenshots/view-playlists.png"><img src="docs/screenshots/view-playlists.png" width="220" alt="Playlists"></a><br>Playlists</td><td align="center"><a href="docs/screenshots/view-recorder.png"><img src="docs/screenshots/view-recorder.png" width="220" alt="Recorder"></a><br>Recorder</td></tr><tr><td align="center"><a href="docs/screenshots/view-nextcloud.png"><img src="docs/screenshots/view-nextcloud.png" width="220" alt="Nextcloud"></a><br>Nextcloud</td><td align="center"><a href="docs/screenshots/view-users.png"><img src="docs/screenshots/view-users.png" width="220" alt="Benutzer"></a><br>Benutzer & Rechte</td><td align="center"><a href="docs/screenshots/handy-sender.png"><img src="docs/screenshots/handy-sender.png" width="220" alt="Mobile Ansicht"></a><br>Mobile Ansicht</td></tr></table></details>
 
-<p align="center"><a href="docs/screenshots/"><strong>Alle Screenshot-Dateien →</strong></a> · <a href="https://ricorewioriginal-collab.github.io/anmacha_cast/#screenshots"><strong>Interaktive Galerie →</strong></a></p>
+<p align="center"><a href="docs/screenshots/"><strong>Alle Screenshot-Dateien →</strong></a></p>
 
 ---
 
-## 🚀 Live-Demo
+## ⬇️ Herunterladen
 
-AnMaCha Cast kann direkt im Browser ausprobiert werden.
+Die Links zeigen auf die Releases dieses Repositorys und funktionieren erst, wenn hier ein Release veröffentlicht ist.
 
-<p align="center"><a href="https://anmachacast-demo.ricorewi-radio.de/demo-login.html"><img src="assets/readme/actions/live-demo.svg" alt="AnMaCha Cast Demo starten" width="420"></a></p>
+<p align="center"><a href="https://github.com/jankodd/RadioStation/releases/latest"><img src="assets/readme/status/version.svg" height="64" alt="Aktuelles AnMaCha-Cast-Release"></a></p>
+<p align="center"><a href="CHANGELOG.md"><strong>📝 Changelog & Versionsvergleich</strong></a> · <a href="https://github.com/jankodd/RadioStation/releases"><strong>📦 Alle Releases</strong></a></p>
 
-### 🔐 Öffentlicher Demo-Zugang
-
-| | |
-|---|---|
-| **🌐 Live-Demo** | [anmachacast-demo.ricorewi-radio.de](https://anmachacast-demo.ricorewi-radio.de/demo-login.html) |
-| **👤 Benutzername** | `demo` |
-| **🔑 Passwort** | `anmachacast-demo` |
-
-<p align="center"><a href="https://anmachacast-demo.ricorewi-radio.de/"><strong>▶ Demo jetzt öffnen</strong></a></p>
-
-> **Hinweis:** Dieser Zugang ist ausschließlich für die öffentliche Testinstanz vorgesehen. Bitte keine produktiven, persönlichen oder vertraulichen Daten in der Demo hinterlegen.
-
----
-
-## ⬇️ AnMaCha Cast herunterladen
-
-<p align="center"><a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest"><img src="assets/readme/status/version.svg" height="64" alt="Aktuelles AnMaCha-Cast-Release"></a></p>
-<p align="center"><a href="CHANGELOG.md"><strong>📝 Changelog & Versionsvergleich</strong></a> · <a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases"><strong>📦 Alle Releases</strong></a></p>
-
-<p align="center"><a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest/download/AnMaCha-Cast-Setup.exe"><img src="assets/readme/downloads/windows-installer.svg" width="270" alt="Windows Installer"></a><a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest/download/AnMaCha-Cast-Windows-Portable.zip"><img src="assets/readme/downloads/windows-portable.svg" width="270" alt="Windows Portable"></a></p>
-<p align="center"><a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest/download/AnMaCha-Cast-Android.apk"><img src="assets/readme/downloads/android.svg" width="270" alt="Android APK"></a><a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest/download/AnMaCha-Cast-Linux.deb"><img src="assets/readme/downloads/linux.svg" width="270" alt="Linux DEB"></a></p>
-<p align="center"><a href="https://ricorewioriginal-collab.github.io/anmacha_cast/fdroid/"><img src="assets/readme/downloads/fdroid.svg" width="270" alt="F-Droid Repository"></a></p>
-<p align="center"><a href="https://ricorewioriginal-collab.github.io/anmacha_cast/ios.html"><strong>🍎 iPhone &amp; iPad: Mobil-App (PWA, ohne App Store)</strong></a></p>
-
-> **F-Droid:** Die Android-App gibt es auch über ein eigenes F-Droid-Repository mit automatischen Updates: <https://ricorewioriginal-collab.github.io/anmacha_cast/fdroid/> (Adresse und Fingerabdruck stehen dort; funktioniert mit F-Droid, Droid-ify und Neo Store). Es ist nicht der offizielle F-Droid-Katalog. Die App ist mit demselben Schlüssel signiert wie die APK aus den Releases.
-
-> Die Download-Links zeigen automatisch auf die Dateien des jeweils neuesten veröffentlichten GitHub-Releases (`AnMaCha-Cast-*`, siehe `docs/REBRANDING_ANMACHA_CAST.md` Phase 8). Ältere historische Releases können noch frühere Projektbezeichnungen oder Dateinamen enthalten; aktuelle Downloads und öffentliche Projektseiten verwenden ausschließlich AnMaCha Cast.
+<p align="center"><a href="https://github.com/jankodd/RadioStation/releases/latest/download/AnMaCha-Cast-Setup.exe"><img src="assets/readme/downloads/windows-installer.svg" width="270" alt="Windows Installer"></a><a href="https://github.com/jankodd/RadioStation/releases/latest/download/AnMaCha-Cast-Windows-Portable.zip"><img src="assets/readme/downloads/windows-portable.svg" width="270" alt="Windows Portable"></a></p>
+<p align="center"><a href="https://github.com/jankodd/RadioStation/releases/latest/download/AnMaCha-Cast-Android.apk"><img src="assets/readme/downloads/android.svg" width="270" alt="Android APK"></a><a href="https://github.com/jankodd/RadioStation/releases/latest/download/AnMaCha-Cast-Linux.deb"><img src="assets/readme/downloads/linux.svg" width="270" alt="Linux DEB"></a></p>
 
 ---
 
@@ -117,7 +93,7 @@ AnMaCha Cast kann direkt im Browser ausprobiert werden.
 
 AnMaCha Cast führt ein **automatisch gepflegtes Changelog**. Bei neuen offiziellen Veröffentlichungen werden Release, Datum und der Vergleich zur vorherigen Version ergänzt. So lässt sich nachvollziehen, was sich zwischen zwei veröffentlichten AnMaCha-Cast-Versionen geändert hat.
 
-<p align="center"><a href="CHANGELOG.md"><strong>📝 Vollständigen Changelog öffnen →</strong></a><br><a href="https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest"><strong>🚀 Aktuelle Release Notes öffnen →</strong></a></p>
+<p align="center"><a href="CHANGELOG.md"><strong>📝 Vollständigen Changelog öffnen →</strong></a><br><a href="https://github.com/jankodd/RadioStation/releases/latest"><strong>🚀 Aktuelle Release Notes öffnen →</strong></a></p>
 
 ---
 
@@ -127,10 +103,9 @@ AnMaCha Cast befindet sich in aktiver Entwicklung. Funktionen, Oberfläche, Plat
 
 - **Status:** Version 0.6 „Andromeda“ – erste offizielle Version mit KI-Programmchef für laut.fm, Hörer-Funktionen, Studiomail und Widgets
 - **Build:** GitHub Actions
-- **Release:** [immer die aktuelle veröffentlichte Version](https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest)
+- **Release:** [immer die aktuelle veröffentlichte Version](https://github.com/jankodd/RadioStation/releases/latest)
 - **Änderungen:** [automatisch gepflegter Changelog](CHANGELOG.md)
 - **Plattformen:** Windows · Android · Linux/Server · Docker
-- **Live-Demo:** [anmachacast-demo.ricorewi-radio.de](https://anmachacast-demo.ricorewi-radio.de)
 
 ---
 
@@ -144,9 +119,7 @@ Bitte vor Beiträgen **[CONTRIBUTING.md](CONTRIBUTING.md)** lesen. Für KI-unter
 
 ## 📚 Dokumentation
 
-- **[AnMaCha-Cast-Projektdokumentation](https://ricorewioriginal-collab.github.io/anmacha_cast/docs.html)** – README, Changelog, Wiki und Lizenz direkt auf der Projektseite
 - **[CHANGELOG.md](CHANGELOG.md)** – Versionshistorie und Vergleich veröffentlichter Versionen
-- **[GitHub Wiki](https://github.com/ricorewioriginal-collab/anmacha_cast/wiki)** – ausführliche Projekt- und Entwicklerdokumentation
 - **[API-Einstieg](docs/API.md)** · **[API-Referenz](docs/API-REFERENCE.md)** · **[OpenAPI](docs/openapi.json)** – REST-API für eigene Werkzeuge und Apps
 - **[Podcast veröffentlichen](docs/PODCAST_HOSTING.md)** – öffentliche Adresse oder kostenloser Hoster
 - **[Brücken & Webhooks](docs/BRIDGE.md)** – Icecast, AzuraCast, laut.fm
@@ -164,12 +137,6 @@ Die normale AnMaCha-Cast-Version soll kostenlos nutzbar bleiben. Der Quellcode i
 Wer AnMaCha Cast oder einen Fork kommerziell hosten, als kostenpflichtigen Dienst oder als eigenes Abomodell anbieten möchte, muss die dort beschriebenen Lizenzbedingungen beachten und gegebenenfalls eine kommerzielle Vereinbarung abschließen.
 
 ---
-
-## 📻 AnMaCha Cast im Einsatz
-
-AnMaCha Cast wird teilweise im Umfeld von **RicoReWi Radio / AnMaCha** eingesetzt. Musikstreams und weitere Radioprojekte findest du unter **[ricorewi-radio.de](https://www.ricorewi-radio.de/)**.
-
-Für ausgewählte Streams wird **laut.fm** eingesetzt. laut.fm übernimmt im Rahmen seines Angebots für die dort betriebenen Sender die Abwicklung mit GEMA und GVL; für den konkreten Nutzungsfall gelten die jeweils aktuellen Bedingungen des Anbieters.
 
 ---
 

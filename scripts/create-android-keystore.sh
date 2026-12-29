@@ -12,7 +12,7 @@
 # Ohne den Schluessel lassen sich bereits installierte Apps nicht mehr aktualisieren.
 set -euo pipefail
 
-REPO="ricorewioriginal-collab/anmacha_cast"
+REPO="jankodd/RadioStation"
 OUT_DIR="${SIGNING_DIR:-$HOME/anmachacast-signing}"
 KEYSTORE="$OUT_DIR/anmachacast.jks"
 ALIAS="anmachacast"

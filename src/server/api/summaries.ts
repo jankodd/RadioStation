@@ -376,6 +376,13 @@ GET /stations/:sid/programmchef/hoerer/jingles/candidates | Eigene, als Jingle g
 PUT /stations/:sid/programmchef/hoerer/jingles | Jingle-Rotation einstellen (Jingles, Playlisten, Takt, Modus)
 POST /stations/:sid/programmchef/hoerer/jingles/apply | Jingles jetzt in die gewählten Playlisten einstreuen
 POST /stations/:sid/programmchef/hoerer/jingles/:track/now | Einen laut.fm-Jingle sofort an die laut Sendeplan laufende Playlist hängen (Live-Studio, laut.fm-Automation)
+GET /stations/:sid/programmchef/show | Moderierte Sendung: Einstellungen, nächster Termin, Ablauf mit Ansagen
+PUT /stations/:sid/programmchef/show | Moderierte Sendung einstellen (Musik, Sendezeit, Ansagen, Freigabe)
+POST /stations/:sid/programmchef/show/prepare | Nächste Sendung jetzt vorbereiten (Titel suchen, Ansagen schreiben und sprechen)
+POST /stations/:sid/programmchef/show/approve | Ansagen der vorbereiteten Sendung freigeben
+POST /stations/:sid/programmchef/show/publish | Vorbereitete Sendung jetzt zu laut.fm übertragen (Playlist und Sendeplan)
+PUT /stations/:sid/programmchef/show/talks/:id | Ansagetext ändern und neu sprechen (leer = Ansage weglassen)
+GET /stations/:sid/programmchef/show/talks/:id/audio | Ansage anhören (MP3)
 GET /stations/:sid/outputs/:id/lautfm-status | laut.fm-Encoder: Status des Streamingservers (Versatz, Live-Puffer, wartende Ansagen), mit den gespeicherten Live-Zugangsdaten
 POST /stations/:sid/outputs/:id/lautfm-announcement | laut.fm-Encoder: Ansage hochladen (Rohdaten, ?name=datei.mp3) – läuft nach dem aktuellen Song, auch während einer Live-Sendung
 POST /stations/:sid/programmchef/voicetrack | Eigene Sprachaufnahme (Rohdaten, ?ext=wav|mp3|ogg|webm|m4a&title=) als Beitrag in die laufende laut.fm-Playlist

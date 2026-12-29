@@ -135,6 +135,19 @@ Eigenständig in AnMaCha Cast (Port der Kernfunktionen aus dem AnMaCha Control C
 - API unter `/stations/:sid/programmchef/hoerer…`, öffentlich `…/listener/wishes` und `…/listener/wish/vote`. Studio: Abschnitte im Tab „KI-Programmchef“ und Knöpfe im Posteingang, Windows: Seite „Wunschstunde & Jingles“ und „Bei laut.fm senden“ im Posteingang.
 - Geprüft gegen Radioadmin- und KI/TTS-Nachbau (`test/programmchef-hoerer.test.ts`).
 
+### Moderierte Sendung (Teil 5)
+
+`src/server/services/programmchef-show.ts`, reine Logik in `src/server/programmchef/show.ts`. Eine Sendung mit festem Ablauf in der eigenen Playlist „Moderierte Sendung“ (ohne Mischen). AnMaCha Cast legt die Reihenfolge fest, dadurch passt jede Ansage zum Titel danach.
+
+- **Musik:** aus dem laut.fm-Bestand (KI-Auswahl nach Musikwunsch, zufällig nach Genre, Interpreten oder Charts); fehlende Titel füllt das Genre auf. Eigene Uploads bei laut.fm kommen als jeder n-te Titel dazu (ohne Jingles und Ansagen, optional nur bestimmte Interpreten). Zuletzt gespielte Titel werden gemieden.
+- **Vorbereiten** (2 Stunden vorher oder auf Knopfdruck, nur lokal): Ablauf bauen, Ansagen schreiben (KI, sonst Vorlage) und sprechen. Fehlt der nächste Titel im KI-Text, wird er ergänzt. Ansagen lassen sich anhören, ändern und weglassen.
+- **Moderatoren** (`src/server/programmchef/hosts.ts`): bis zu sechs mit Name, Art und eigener Stimme; ohne Eintrag gelten Persona und Stimme aus dem KI-Studio. Sie sprechen im Wechsel oder zu zweit im Gespräch (nur Begrüßung, Themen, Verabschiedung oder immer). Ein Gespräch ist Text mit „Name: …“ je Zeile; jede Zeile wird mit der Stimme des Moderators gesprochen, ffmpeg fügt alles mit kurzer Pause zusammen.
+- **Aktuelle Themen** (`src/server/programmchef/topics.ts`): eigene Themen (eine Zeile je Thema) zuerst, dann Meldungen der letzten drei Tage aus eingetragenen RSS-/Atom-Feeds, gleichmäßig auf die Ansagen verteilt. Die Text-KI wählt nach Vorgabe aus, ohne Auswahl entfallen Feed-Meldungen. Die Quelle wird immer genannt, der Link steht zum Prüfen im Ablauf; jede Meldung läuft nur in einer Sendung. Es ist kein Feed voreingestellt: Nutzungsrechte für das Radio klärt der Betreiber.
+- **Übertragen** (30 Minuten vorher oder auf Knopfdruck): Ansagen privat hochladen, Playlist neu schreiben, Reihenfolge gegenprüfen, dann Sendeplan eintragen. Nimmt laut.fm einen Titel nicht an, entfällt die Ansage davor. Ist Freigabe eingestellt und fehlt sie, läuft die Sendung nur mit Musik.
+- **Danach:** Ansagen werden bei laut.fm gelöscht, die Musik bleibt als Rückfall in der Playlist. Beim Ausschalten bekommt die vorherige Playlist ihre Stunden zurück.
+- API unter `/stations/:sid/programmchef/show…`. Studio: Karte „Moderierte Sendung“ im Tab „KI-Programmchef“ (keine native Windows-/Android-Seite).
+- Geprüft gegen Radioadmin- und KI/TTS-Nachbau (`test/programmchef-show.test.ts`), nicht gegen das echte laut.fm. Offen: ob laut.fm eine Playlist zu Beginn der Sendezeit beim ersten Titel startet.
+
 ### Live oder Automation?
 
 `ProgrammchefHoerer.liveState()` entscheidet, wohin Hörer-Beiträge gehen (60 s zwischengespeichert, `GET …/programmchef/hoerer/live`):

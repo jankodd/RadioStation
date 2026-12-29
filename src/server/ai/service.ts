@@ -452,6 +452,11 @@ export class AiService {
     this.update({ providers: list });
   }
 
+  /** Eingeschaltete Sprachanbieter für Auswahllisten (ohne Adressen und Schlüssel). */
+  voiceProviders(): { id: string; name: string; kind: string }[] {
+    return this.settings.providers.filter((p) => p.role === 'voice' && p.enabled).map(({ id, name, kind }) => ({ id, name, kind }));
+  }
+
   voices(id: string): Promise<{ id: string; name: string }[]> {
     const p = this.provider(id);
     if (p.kind === 'piper') return Promise.resolve(this.piperVoices());

@@ -1,6 +1,6 @@
 # AnMaCha Cast – API-Referenz
 
-Vollständige Liste aller Endpunkte (Version 0.6.0, 410 Endpunkte). Diese Datei wird aus dem laufenden Code erzeugt (`npm run docs:api`);
+Vollständige Liste aller Endpunkte (Version 0.6.0, 417 Endpunkte). Diese Datei wird aus dem laufenden Code erzeugt (`npm run docs:api`);
 die maschinenlesbare Fassung ist [openapi.json](openapi.json) (OpenAPI 3.1), live unter `/api/v1/openapi.json`, interaktiv unter `/api-docs.html`.
 Einführung, Anmeldung, Rechte und Beispiele: [API.md](API.md).
 
@@ -504,6 +504,13 @@ Server-Zustand, Speicher, Updates, Sicherungen, Einrichtung, Live-Ereignisse.
 | POST | `/api/v1/stations/:sid/programmchef/pflege/songlist/parse` | `lautfm:write` | Songliste lesen (Einträge und erkannter Name) |
 | POST | `/api/v1/stations/:sid/programmchef/pflege/undo` | `lautfm:write` | Letzte Pflege-Änderung zurücknehmen (Reihenfolge/Titel/Sendeplan wie vorher) |
 | POST | `/api/v1/stations/:sid/programmchef/plan` | `lautfm:write` | Wunsch → Plan aus Playlisten und Sendezeiten (KI, sonst Regel-Planer) |
+| GET | `/api/v1/stations/:sid/programmchef/show` | `lautfm:read` | Moderierte Sendung: Einstellungen, nächster Termin, Ablauf mit Ansagen |
+| PUT | `/api/v1/stations/:sid/programmchef/show` | `lautfm:write` | Moderierte Sendung einstellen (Musik, Sendezeit, Ansagen, Freigabe) |
+| POST | `/api/v1/stations/:sid/programmchef/show/approve` | `lautfm:write` | Ansagen der vorbereiteten Sendung freigeben |
+| POST | `/api/v1/stations/:sid/programmchef/show/prepare` | `lautfm:write` | Nächste Sendung jetzt vorbereiten (Titel suchen, Ansagen schreiben und sprechen) |
+| POST | `/api/v1/stations/:sid/programmchef/show/publish` | `lautfm:write` | Vorbereitete Sendung jetzt zu laut.fm übertragen (Playlist und Sendeplan) |
+| PUT | `/api/v1/stations/:sid/programmchef/show/talks/:id` | `lautfm:write` | Ansagetext ändern und neu sprechen (leer = Ansage weglassen) |
+| GET | `/api/v1/stations/:sid/programmchef/show/talks/:id/audio` | `lautfm:read` | Ansage anhören (MP3) |
 | GET | `/api/v1/stations/:sid/programmchef/spots` | `lautfm:read` | Moderationen & Sendeuhr: Einstellungen und Beiträge |
 | PUT | `/api/v1/stations/:sid/programmchef/spots` | `lautfm:write` | Moderationen & Sendeuhr einstellen |
 | POST | `/api/v1/stations/:sid/programmchef/spots/produce` | `lautfm:write` | Beitrag sofort erzeugen und bei laut.fm einreihen |

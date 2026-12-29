@@ -1222,6 +1222,17 @@ export function createHttpServer(app: AnMaChaCastApp, studioDir: string): ApiSer
   add('PUT', '/api/v1/stations/:sid/programmchef/hoerer/jingles', 'lautfm:write', async (c) => app.svc.hoerer.setJingles(c.p, sid(c), await c.body()));
   add('POST', '/api/v1/stations/:sid/programmchef/hoerer/jingles/apply', 'lautfm:write', (c) => app.svc.hoerer.applyJingles(c.p, sid(c)));
   add('POST', '/api/v1/stations/:sid/programmchef/hoerer/jingles/:track/now', 'lautfm:write', (c) => app.svc.hoerer.jingleNow(c.p, sid(c), Number(c.params.track)));
+  // Teil 5: Moderierte Sendung – Titel aus dem laut.fm-Bestand, Ansagen dazu, feste Reihenfolge in eigener Playlist
+  add('GET', '/api/v1/stations/:sid/programmchef/show', 'lautfm:read', (c) => app.svc.show.view(sid(c)));
+  add('PUT', '/api/v1/stations/:sid/programmchef/show', 'lautfm:write', async (c) => app.svc.show.save(c.p, sid(c), await c.body()));
+  add('POST', '/api/v1/stations/:sid/programmchef/show/prepare', 'lautfm:write', (c) => app.svc.show.startPrepare(c.p, sid(c)));
+  add('POST', '/api/v1/stations/:sid/programmchef/show/approve', 'lautfm:write', (c) => app.svc.show.approve(c.p, sid(c)));
+  add('POST', '/api/v1/stations/:sid/programmchef/show/publish', 'lautfm:write', (c) => app.svc.show.startPublish(c.p, sid(c)));
+  add('PUT', '/api/v1/stations/:sid/programmchef/show/talks/:id', 'lautfm:write', async (c) => app.svc.show.editTalk(c.p, sid(c), c.params.id!, String((await c.body()).text ?? '')));
+  add('GET', '/api/v1/stations/:sid/programmchef/show/talks/:id/audio', 'lautfm:read', (c) => {
+    sendFile(c.req, c.res, app.svc.show.audioPath(sid(c), c.params.id!), 'audio/mpeg');
+    return STREAMED;
+  });
   // Live-Studio: eigene Sprachaufnahme (Voicetrack) bei laut.fm-Automation als Beitrag in die laufende Playlist
   add('POST', '/api/v1/stations/:sid/programmchef/voicetrack', 'lautfm:write', async (c) => {
     const ext = (c.url.searchParams.get('ext') ?? 'wav').toLowerCase();

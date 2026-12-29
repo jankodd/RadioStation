@@ -104,6 +104,7 @@ export function dueClockSlots(clock: SpotConfig['clock'], now: Date, done: Set<s
 export class ProgrammchefSpots {
   private readonly app: AnMaChaCastApp;
   private readonly busy = new Set<string>();
+  private readonly uploading = new Map<string, Promise<unknown>>();
   /** Takt der Verarbeitungs-Abfrage bei laut.fm (für Tests verkürzbar) */
   pollMs = 4000;
   now: () => Date = () => new Date();
@@ -200,7 +201,7 @@ export class ProgrammchefSpots {
   // ---------- Erzeugen, hochladen, anhängen ----------
 
   /** WAV der Sprachausgabe für laut.fm in MP3 wandeln (laut.fm nimmt MP3). */
-  private toMp3(audio: Buffer, ext: string): Buffer {
+  toMp3(audio: Buffer, ext: string): Buffer {
     if (ext === 'mp3') return audio;
     const ff = this.app.ffmpeg?.ffmpeg;
     if (!ff) throw new Error('ffmpeg fehlt – die Sprachausgabe (WAV) lässt sich nicht in MP3 wandeln');
@@ -256,6 +257,39 @@ export class ProgrammchefSpots {
     return spot;
   }
 
+  /**
+   * MP3 als privaten Titel (Art Jingle) hochladen, Verarbeitung abwarten, Titel-ID zurückgeben. Je Sender nacheinander:
+   * die neue ID wird am neuesten eigenen Titel erkannt, zwei gleichzeitige Uploads würden sonst verwechselt.
+   */
+  uploadPrivate(stationId: string, mp3: Buffer, file: string, title: string, onUploaded: () => void = () => {}): Promise<number> {
+    const job = (this.uploading.get(stationId) ?? Promise.resolve()).then(() => this.upload(stationId, mp3, file, title, onUploaded));
+    this.uploading.set(stationId, job.catch(() => undefined));
+    return job;
+  }
+
+  private async upload(stationId: string, mp3: Buffer, file: string, title: string, onUploaded: () => void): Promise<number> {
+    // Schnappschuss der neuesten eigenen Titel-ID: der hochgeladene Titel bekommt erst nach der Verarbeitung eine echte ID
+    const own = await this.ra<{ tracks?: { id: number }[] }>(stationId, 'GET', '/tracks?own=true&order=desc');
+    const before = Number(own.tracks?.[0]?.id ?? 0);
+    const form = new FormData();
+    form.append('track', new Blob([new Uint8Array(mp3)], { type: 'audio/mpeg' }), `${file}.mp3`);
+    form.append('private', 'true');
+    const up = await this.app.svc.lautfm.radioadminMultipart(stationId, `/stations/${this.lfId(stationId)}/tracks`, form);
+    if (up.status < 200 || up.status >= 300) throw new Error(`Upload zu laut.fm fehlgeschlagen (${up.status})`);
+    onUploaded();
+    let trackId = 0;
+    const until = Date.now() + 120_000;
+    while (Date.now() < until) {
+      await new Promise((r) => setTimeout(r, this.pollMs));
+      const r = await this.ra<{ tracks?: { id: number }[] }>(stationId, 'GET', '/tracks?own=true&order=desc').catch(() => ({ tracks: [] }));
+      const newest = Number(r.tracks?.[0]?.id ?? 0);
+      if (newest > before) { trackId = newest; break; }
+    }
+    if (!trackId) throw new Error('laut.fm hat den Beitrag nicht rechtzeitig verarbeitet – er wird nicht eingereiht');
+    await this.ra(stationId, 'PATCH', `/tracks/${trackId}`, { title, artist: this.app.rt(stationId).station.name, type: 'jingle', private: true }).catch(() => undefined);
+    return trackId;
+  }
+
   private async run(stationId: string, spot: Spot, audio?: { data: Buffer; ext: string }): Promise<void> {
     const cfg = this.config(stationId);
     const c = this.app.svc.ai.aiConfig(stationId);
@@ -266,27 +300,8 @@ export class ProgrammchefSpots {
       const speech = await this.app.ai.voice(stationId, `lautfm_${spot.kind}`, [c.voice, c.voice.fallback], spot.text);
       mp3 = this.toMp3(speech.audio, speech.ext);
     }
-    // Schnappschuss der neuesten eigenen Titel-ID: der hochgeladene Titel bekommt erst nach der Verarbeitung eine echte ID
-    const own = await this.ra<{ tracks?: { id: number }[] }>(stationId, 'GET', '/tracks?own=true&order=desc').catch(() => ({ tracks: [] }));
-    const before = Number(own.tracks?.[0]?.id ?? 0);
-    const form = new FormData();
-    form.append('track', new Blob([new Uint8Array(mp3)], { type: 'audio/mpeg' }), `${spot.id}.mp3`);
-    form.append('private', 'true');
-    const up = await this.app.svc.lautfm.radioadminMultipart(stationId, `/stations/${this.lfId(stationId)}/tracks`, form);
-    if (up.status < 200 || up.status >= 300) throw new Error(`Upload zu laut.fm fehlgeschlagen (${up.status})`);
-    spot.status = 'processing';
-    this.app.changed();
-    let trackId = 0;
-    const until = Date.now() + 120_000;
-    while (Date.now() < until) {
-      await new Promise((r) => setTimeout(r, this.pollMs));
-      const r = await this.ra<{ tracks?: { id: number }[] }>(stationId, 'GET', '/tracks?own=true&order=desc').catch(() => ({ tracks: [] }));
-      const newest = Number(r.tracks?.[0]?.id ?? 0);
-      if (newest > before) { trackId = newest; break; }
-    }
-    if (!trackId) throw new Error('laut.fm hat den Beitrag nicht rechtzeitig verarbeitet – er wird nicht eingereiht');
+    const trackId = await this.uploadPrivate(stationId, mp3, spot.id, spot.title, () => { spot.status = 'processing'; this.app.changed(); });
     spot.trackId = trackId;
-    await this.ra(stationId, 'PATCH', `/tracks/${trackId}`, { title: spot.title, artist: this.app.rt(stationId).station.name, type: 'jingle', private: true }).catch(() => undefined);
     const pid = await this.scheduledNow(stationId);
     if (!pid) throw new Error('Keine laufende Playlist laut Sendeplan gefunden (Basis-Playlist fehlt?)');
     await this.ra(stationId, 'POST', `/playlists/${pid}`, { track_id: trackId });
@@ -330,6 +345,8 @@ export class ProgrammchefSpots {
       if (!cfg.enabled) return;
       // während einer Live-Sendung spielt laut.fm keine Playlist – nichts erzeugen (spart Stimme/KI)
       if ((await this.app.svc.hoerer.liveState(stationId).catch(() => ({ mode: 'automation' }))).mode !== 'automation') return;
+      // die moderierte Sendung hat einen festen Ablauf mit eigenen Ansagen
+      if (this.app.svc.show.onAir(stationId)) return;
       const now = this.now();
       const done = new Set(list.map((s) => s.slot).filter((x): x is string => !!x));
       for (const d of dueClockSlots(cfg.clock, now, done)) {

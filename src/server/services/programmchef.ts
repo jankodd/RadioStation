@@ -63,6 +63,8 @@ export interface ProgrammchefData {
   pflege?: import('./programmchef-pflege.ts').PflegeData;
   /** Teil 4: Hörer-Funktionen (services/programmchef-hoerer.ts) */
   hoerer?: import('./programmchef-hoerer.ts').HoererData;
+  /** Teil 5: Moderierte Sendung (services/programmchef-show.ts) */
+  show?: import('./programmchef-show.ts').ShowData;
 }
 
 export interface LautPlaylist { id: number; title: string; color?: string; description?: string; shuffled?: boolean }

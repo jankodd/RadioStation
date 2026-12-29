@@ -27,6 +27,7 @@ import { ProgrammchefService } from './programmchef.ts';
 import { ProgrammchefSpots } from './programmchef-spots.ts';
 import { ProgrammchefPflege } from './programmchef-pflege.ts';
 import { ProgrammchefHoerer } from './programmchef-hoerer.ts';
+import { ProgrammchefShow } from './programmchef-show.ts';
 import { StudiomailService } from './studiomail.ts';
 import { PodcastHostService } from './podcast-host.ts';
 import { RecapService } from './recap.ts';
@@ -47,6 +48,7 @@ export function createServices(app: AnMaChaCastApp) {
     spots: new ProgrammchefSpots(app),
     pflege: new ProgrammchefPflege(app),
     hoerer: new ProgrammchefHoerer(app),
+    show: new ProgrammchefShow(app),
     studiomail: new StudiomailService(app),
     devices: new DeviceService(app),
     stations: new StationService(app),
